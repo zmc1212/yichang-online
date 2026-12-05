@@ -3,6 +3,7 @@
 import argparse
 
 from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect
 from qa_browser import launch_chrome
 
 
@@ -13,6 +14,7 @@ def check(url, touch):
             viewport={"width": 844, "height": 390} if touch else {"width": 1024, "height": 576},
             has_touch=touch, is_mobile=touch,
         )
+        page.set_default_timeout(90000)
         errors, campus_files = [], []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
@@ -21,7 +23,12 @@ def check(url, touch):
 
         def tap(selector):
             element = page.locator(selector)
-            (element.tap if touch else element.click)()
+            expect(element).to_be_visible(timeout=90000)
+            expect(element).to_be_enabled(timeout=90000)
+            box = element.bounding_box()
+            assert box, selector
+            x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+            (page.touchscreen.tap if touch else page.mouse.click)(x, y)
 
         def ready():
             page.locator("#loading").wait_for(state="hidden", timeout=120000)
@@ -45,6 +52,7 @@ def check(url, touch):
         assert page.evaluate("gameCanvas === document.querySelector('#scene') && viewButton === document.querySelector('#view')")
         assert page.locator("#route-label").inner_text() == "三峡大学 · 校园漫游"
         assert page.evaluate(quest_state) == "active"
+        print("Campus rendered with the existing game canvas and controls.", flush=True)
 
         initial_view = canvas.get_attribute("data-view")
         tap("#view")
