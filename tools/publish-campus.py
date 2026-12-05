@@ -37,7 +37,7 @@ def prepare(state, source, commit, output):
         checks = release.inventory(stage, SITE_FILES)
         campus_files = release.inventory(stage, (entry,))
         with release.serve(stage) as url:
-            for script, *flags in definition["checks"]:
+            for script, *flags in definition["publishChecks"]:
                 release.run([*release.PYTHON, str(release.GAME / "tools" / script), "--url", url, *flags], stage)
         if release.inventory(stage, SITE_FILES) != checks:
             raise RuntimeError("候选包在验收期间发生变动")

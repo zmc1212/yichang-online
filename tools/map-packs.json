@@ -5,8 +5,12 @@
     "entry": "assets/regions/ctgu/native",
     "import": ["node", "tools/import-maps.mjs", "--campus-only"],
     "checks": [
-      ["check-arrival-quests.py"],
-      ["check-arrival-quests.py", "--touch"]
+      ["check-arrival-quests.py", "--retry", "--landmarks", "--all-stops"],
+      ["check-arrival-quests.py", "--touch", "--landmarks"]
+    ],
+    "publishChecks": [
+      ["check-campus-release.py"],
+      ["check-campus-release.py", "--touch"]
     ]
   },
   "erma": {
