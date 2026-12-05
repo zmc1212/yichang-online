@@ -1,6 +1,7 @@
 """Exercise a campus-only update through the public game's existing controls."""
 
 import argparse
+import os
 
 from playwright.sync_api import sync_playwright
 from playwright.sync_api import expect
@@ -13,6 +14,8 @@ def check(url, touch):
         page = browser.new_page(
             viewport={"width": 844, "height": 390} if touch else {"width": 1024, "height": 576},
             has_touch=touch, is_mobile=touch,
+            # Keep the same CSS viewport on runners that render WebGL on the CPU.
+            device_scale_factor=0.4 if os.environ.get("GITHUB_ACTIONS") == "true" else 1,
         )
         page.set_default_timeout(90000)
         errors, campus_files = [], []
@@ -69,7 +72,13 @@ def check(url, touch):
             canvas.focus()
             page.keyboard.down("KeyW")
         try:
-            page.wait_for_function("localStorage.getItem('yichang-online:quest:ctgu') === 'complete'", timeout=120000)
+            page.wait_for_function(
+                "localStorage.getItem('yichang-online:quest:ctgu') === 'complete'",
+                polling=300, timeout=240000,
+            )
+        except Exception:
+            print(canvas.evaluate("canvas => ({...canvas.dataset})"), flush=True)
+            raise
         finally:
             if touch:
                 cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
