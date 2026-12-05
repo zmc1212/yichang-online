@@ -30,6 +30,7 @@ RELEASE_ID = re.compile(r"[a-f0-9]{24}")
 # A static host can serve this same directory without server-side routing.
 ENTRY_PAGE = """<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:,">
 <title>宜昌online</title><p id="status">正在加载宜昌online…</p>
 <script type="module">
 try {
