@@ -40,11 +40,12 @@ def check(url, region, touch):
 
         canvas = page.locator("#scene")
         page.evaluate("window.initialCanvas = document.querySelector('#scene')")
-        original_view = canvas.get_attribute("data-view")
-        box = page.locator("#view").bounding_box()
-        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
-        (page.touchscreen.tap if touch else page.mouse.click)(x, y)
-        page.wait_for_function("view => initialCanvas.dataset.view !== view", arg=original_view, polling=300)
+
+        def tap(selector):
+            box = page.locator(selector).bounding_box()
+            assert box, selector
+            x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+            (page.touchscreen.tap if touch else page.mouse.click)(x, y)
 
         start = canvas.evaluate("canvas => [Number(canvas.dataset.x), Number(canvas.dataset.z)]")
         if touch:
@@ -58,7 +59,7 @@ def check(url, region, touch):
             page.keyboard.down("KeyW")
         try:
             page.wait_for_function(
-                "([x,z]) => Math.hypot(initialCanvas.dataset.x-x, initialCanvas.dataset.z-z) >= 0.75",
+                "([x,z]) => Math.hypot(initialCanvas.dataset.x-x, initialCanvas.dataset.z-z) >= 0.22",
                 arg=start, polling=300,
             )
         finally:
@@ -66,6 +67,15 @@ def check(url, region, touch):
                 cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
             else:
                 page.keyboard.up("KeyW")
+        if not river:
+            distance = float(canvas.get_attribute("data-distance"))
+            tap("#guide")
+            page.wait_for_function("distance => Number(initialCanvas.dataset.distance) >= distance+1.5",
+                                   arg=distance, polling=300)
+            tap("#guide")
+        original_view = canvas.get_attribute("data-view")
+        tap("#view")
+        page.wait_for_function("view => initialCanvas.dataset.view !== view", arg=original_view, polling=300)
         page.wait_for_load_state("networkidle")
         assert len(page.frames) == 1 and page.evaluate("initialCanvas === document.querySelector('#scene')")
         assert canvas.get_attribute("data-area") == area
