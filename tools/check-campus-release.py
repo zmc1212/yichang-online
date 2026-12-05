@@ -42,6 +42,7 @@ def check(url, touch):
         position = "canvas => [canvas.dataset.x, canvas.dataset.z]"
         page.goto(url, wait_until="domcontentloaded")
         ready()
+        page.wait_for_load_state("networkidle", timeout=90000)
         assert not campus_files
         street_position = canvas.evaluate(position)
         page.evaluate("window.gameCanvas = document.querySelector('#scene'); window.viewButton = document.querySelector('#view')")
@@ -88,8 +89,10 @@ def check(url, touch):
         tap("#home-guide")
         page.locator("#scene[data-area=street]").wait_for(timeout=90000)
         assert canvas.evaluate(position) == street_position
+        page.wait_for_load_state("networkidle", timeout=90000)
         page.reload(wait_until="domcontentloaded")
         ready()
+        page.wait_for_load_state("networkidle", timeout=90000)
         assert page.evaluate(quest_state) == "complete"
         assert not errors, errors
         print(("Touch" if touch else "Desktop") + ": campus entry, shared controls, walk, return, and persistence passed", flush=True)

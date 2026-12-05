@@ -124,6 +124,8 @@ def run(command, stage, timeout=900):
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
     def log_request(self, code="-", size="-"):
         if str(code).startswith(("4", "5")):
             super().log_request(code, size)
@@ -131,6 +133,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 class MapServer(ThreadingHTTPServer):
     allow_reuse_address = os.name != "nt"
+    request_queue_size = 128
 
     def server_bind(self):
         if os.name == "nt":
