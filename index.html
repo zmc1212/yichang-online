@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>宜昌online</title><p id="status">正在加载宜昌online…</p>
+<script type="module">
+try {
+  const response = await fetch('./current.json', {cache: 'no-store'});
+  if (!response.ok) throw Error(response.status);
+  const {release} = await response.json();
+  if (!/^[a-f0-9]{24}$/.test(release)) throw Error('release');
+  location.replace('./releases/' + release + '/' + location.search + location.hash);
+} catch {
+  document.getElementById('status').textContent = '宜昌online 尚无可用版本，请稍后刷新。';
+}
+</script></html>

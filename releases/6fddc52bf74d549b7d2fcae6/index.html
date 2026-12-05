@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081724">
+  <title>宜昌online</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-river" viewBox="0 0 112 44">
+      <path class="ridge-line" d="M1 27c19 1 36-15 53-21C69 0 92 28 111 29"/>
+      <path d="M1 34c24 0 38-14 53-18s32 17 57 19M14 41c29 0 40-13 49-12-5 7 7 9 24 10"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12c3-5 6.5-7.5 10-7.5S19 7 22 12c-3 5-6.5 7.5-10 7.5S5 17 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="icon-turn" viewBox="0 0 24 24"><path d="m7 3-5 5 5 5M2 8h12a6 6 0 0 1 0 12H8"/></symbol>
+    <symbol id="icon-controller" viewBox="0 0 24 24"><path d="M6.8 6h10.4a4.5 4.5 0 0 1 4.4 3.7l1 5.1a2.8 2.8 0 0 1-4.7 2.5l-2.1-2H8.2l-2.1 2a2.8 2.8 0 0 1-4.7-2.5l1-5.1A4.5 4.5 0 0 1 6.8 6ZM7 9v5m-2.5-2.5h5m6.3-.5h.1m2.7 1.6h.1"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8v16.4a1 1 0 0 0 1.5.8l13-8.2a1 1 0 0 0 0-1.6L7.5 3A1 1 0 0 0 6 3.8Z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path stroke-width="3.4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="icon-enter" viewBox="0 0 24 24"><path d="M9 5V3h11v18H9v-2m-7-7h13m-4-4 4 4-4 4"/></symbol>
+    <symbol id="icon-exit" viewBox="0 0 24 24"><path d="M15 5V3H4v18h11v-2m-5-7h12m-4-4 4 4-4 4"/></symbol>
+    <symbol id="icon-bike" viewBox="0 0 24 24"><circle cx="5" cy="17.5" r="3.4"/><circle cx="19" cy="17.5" r="3.4"/><path d="m5 17.5 4-7 4 7h-8m8 0 3.5-7H9m-.8-2h2.5m5.8 2L15 6h3m-1.5 4.5 2.5 7"/></symbol>
+    <symbol id="icon-electric" viewBox="0 0 24 24"><circle cx="5" cy="17.5" r="3.4"/><circle cx="19" cy="17.5" r="3.4"/><path d="M5 17.5h9a3 3 0 0 0 3-4l-2-7.5h3M5 17.5 7 12h4m6 1.5 2 4"/></symbol>
+    <symbol id="icon-car" viewBox="0 0 24 24"><path d="m5 11 2-5h10l2 5m-14 0a2 2 0 0 0-2 2v5h18v-5a2 2 0 0 0-2-2H5Zm1 7v2m12-2v2M6 14h2m8 0h2"/></symbol>
+    <symbol id="icon-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="m7 21 3-7 1-6m-5 5 2-3 3-2 3 4h4m-8 2 4 2 2 5"/></symbol>
+    <symbol id="icon-rotate-phone" viewBox="0 0 48 48"><rect x="9" y="19" width="31" height="20" rx="4"/><path d="M13 27v4M33 13a13 13 0 0 0-19-3m1-6-2 7 7 1"/></symbol>
+  </svg>
+  <section class="rotate-screen" aria-labelledby="rotate-title">
+    <svg class="icon" aria-hidden="true"><use href="#icon-rotate-phone"/></svg>
+    <h2 id="rotate-title">请横屏游玩</h2>
+    <p>若画面未切换，请关闭手机的竖屏锁定。</p>
+  </section>
+  <main id="game" aria-label="宜昌在线漫游">
+    <canvas id="scene" tabindex="0" aria-label="三维街景。WASD 步行，拖动查看四周。"></canvas>
+    <div class="hud-shade" aria-hidden="true"></div>
+    <header class="top-bar">
+      <h1 class="wordmark"><svg class="river-mark" aria-hidden="true"><use href="#icon-river"/></svg><span>宜昌<span lang="en" class="online">online</span></span></h1>
+      <div class="route-heading">
+        <p id="route-label">满意楼 → 滨江绿道</p>
+        <svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 20C102-8 147 42 236 26S338 23 410 26 488 0 599 16M108 27C207 8 252 23 332 34S430 24 487 22 521 20 548 23"/></svg>
+      </div>
+      <div class="view-tools" role="group" aria-label="任务、视角和秘籍">
+        <button id="quests" class="hud-button" type="button" disabled aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><span>任务</span></button>
+        <button id="view" class="hud-button" type="button" disabled aria-keyshortcuts="V"><svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg><span id="view-label">第一人称</span><kbd data-key="V" aria-hidden="true"></kbd></button>
+        <button id="turn" class="hud-button" type="button" disabled aria-keyshortcuts="R"><svg class="icon" aria-hidden="true"><use href="#icon-turn"/></svg><span>转身</span><kbd data-key="R" aria-hidden="true"></kbd></button>
+        <button id="cheats" class="hud-button" type="button" disabled aria-keyshortcuts="C" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#icon-controller"/></svg><span>秘籍</span><kbd data-key="C" aria-hidden="true"></kbd></button>
+      </div>
+    </header>
+    <div class="location-title"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><h2 id="area">二马路</h2></div>
+    <p id="arrival" class="arrival" role="status"></p>
+    <aside class="walk-hud" aria-label="往返路线">
+      <div class="mini-map"><canvas id="map" width="448" height="448" role="img" aria-label="以玩家朝向为上方的路线小地图，标出北方、当前位置和目的地"></canvas></div>
+      <div class="route-panel">
+        <div class="route-overview">
+          <svg class="route-rail" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path d="M1 22C68 9 134 8 195 18S267 11 300 14 364 8 408 14 467 19 500 14 553 10 599 14"/></svg>
+          <ol class="route-stops" aria-label="路线经过地点">
+            <li id="stop-home" aria-current="location">满意楼</li>
+            <li id="stop-plaza">滨江半圆广场</li>
+            <li id="stop-bank">滨江绿道</li>
+          </ol>
+        </div>
+        <div class="walk-actions">
+          <button id="guide" class="hud-button warm-button" type="button" disabled><svg class="icon" aria-hidden="true"><use id="guide-icon" href="#icon-play"/></svg><span id="guide-label">沿路线走</span></button>
+          <button id="home-guide" class="hud-button warm-button" type="button" hidden disabled><svg class="icon" aria-hidden="true"><use href="#icon-turn"/></svg><span id="home-guide-label">返回满意楼</span></button>
+        </div>
+      </div>
+      <div class="mobility">
+        <p id="mission" class="sr-only">从满意楼走到滨江绿道</p>
+        <div class="waypoint" aria-describedby="mission"><span id="distance-caption">距折返点</span> <span id="distance" class="readout"><span id="distance-value">—</span> <span class="distance-unit">米</span></span></div>
+        <button id="interact" class="hud-button" type="button" disabled aria-keyshortcuts="E"><svg class="icon" aria-hidden="true"><use id="board-icon" href="#icon-enter"/></svg><span id="board-label">上车</span><kbd data-key="E" aria-hidden="true"></kbd></button>
+        <p class="vehicle-status"><svg class="icon" aria-hidden="true"><use id="vehicle-icon" href="#icon-walk"/></svg><span id="vehicle-readout">步行</span></p>
+      </div>
+    </aside>
+    <div class="touch-move" aria-label="触屏移动">
+      <button type="button" data-move="KeyW" aria-label="向前">↑</button>
+      <button type="button" id="boost" data-move="ShiftLeft" aria-label="加速" hidden>加速</button>
+      <button type="button" data-move="KeyA" aria-label="向左">←</button>
+      <button type="button" data-move="KeyS" aria-label="后退">↓</button>
+      <button type="button" data-move="KeyD" aria-label="向右">→</button>
+    </div>
+    <p class="notice" id="notice" role="status"></p>
+    <p class="quality" id="quality" role="status"></p>
+    <p id="hint" class="hint">WASD 步行 · 拖动转头</p>
+    <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+    <section id="loading" class="loading" aria-live="polite">
+      <div class="loading-panel">
+        <p class="loading-kicker">湖北 · 宜昌西陵</p>
+        <h2>从满意楼到江边</h2>
+        <p id="load-status">准备两岸地形和人物…</p>
+      </div>
+    </section>
+    <dialog id="quest-dialog" aria-labelledby="quest-title">
+      <div class="quest-heading"><h2 id="quest-title">城市任务</h2><span id="quest-count"></span><button type="button" id="quest-close">关闭</button></div>
+      <div id="quest-list"></div>
+      <form id="campus-landmarks" hidden>
+        <label for="campus-destination">校园地标</label>
+        <select id="campus-destination"></select>
+        <button type="submit">前往</button>
+      </form>
+      <details id="campus-west-gate" hidden>
+        <summary>西校门路口图</summary>
+        <p>新大学路为双向六车道。图中显示道路走向，门房、闸机车道和人行入口待建成实拍核对。</p>
+        <canvas id="campus-west-gate-map" width="640" height="320" role="img" aria-label="北向朝上，西校门位于新大学路东侧的云林路接道"></canvas>
+      </details>
+    </dialog>
+    <dialog id="region-load" aria-labelledby="region-title">
+      <div class="quest-heading"><h2 id="region-title">三峡大学</h2><button id="region-cancel" type="button">取消</button></div>
+      <p id="region-state" role="status"></p>
+      <button id="region-retry" type="button" hidden>重试</button>
+    </dialog>
+    <dialog id="cheat-dialog" aria-labelledby="cheat-title">
+      <div class="cheat-heading">
+        <h2 id="cheat-title">载具秘籍</h2>
+        <button id="cheat-close" type="button">关闭</button>
+      </div>
+      <form id="cheat-form">
+        <label for="cheat-code">输入秘籍</label>
+        <div class="cheat-entry">
+          <input id="cheat-code" spellcheck="false" autocomplete="off" autocapitalize="characters" maxlength="12">
+          <button type="submit">召唤</button>
+        </div>
+        <div class="cheat-shortcuts">
+          <button type="button" data-cheat-code="BANDIT">BANDIT <small>电动车</small></button>
+          <button type="button" data-cheat-code="COMET">COMET <small>轿车</small></button>
+        </div>
+        <p id="cheat-result" role="status"></p>
+      </form>
+    </dialog>
+  </main>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('load-status').textContent = '此入口需要本地 HTTP。请在项目目录运行 npm run dev，再打开终端显示的地址。';
+    } else {
+      const entry = document.createElement('script');
+      entry.type = 'module';
+      entry.src = 'assets/game.js';
+      entry.onerror = () => {
+        document.getElementById('load-status').textContent = '游戏脚本加载失败。请在项目目录运行 npm run build 后重试。';
+      };
+      document.body.append(entry);
+    }
+  </script>
+</body>
+</html>
