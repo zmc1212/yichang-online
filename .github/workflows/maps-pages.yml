@@ -1,11 +1,22 @@
-name: Verify and deploy campus map
+name: Verify and deploy city maps
 
 on:
   workflow_dispatch:
+    inputs:
+      region:
+        type: choice
+        options: [ctgu, erma, riverfront]
+        default: ctgu
+      verify_current:
+        description: Check the current public map without deploying
+        type: boolean
+        default: false
   push:
-    tags: ['campus-*']
+    tags: ['campus-*', 'erma-*', 'riverfront-*']
   schedule:
     - cron: '13,43 * * * *'
+    - cron: '23,53 * * * *'
+    - cron: '3,33 * * * *'
 
 concurrency:
   group: yichang-online-pages
@@ -37,58 +48,110 @@ jobs:
         with:
           ref: pages-state
           path: state
-      - name: Resolve the published campus revision
+      - name: Resolve the published map revision
         id: source
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_TAG: ${{ github.ref_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          REGION_INPUT: ${{ inputs.region }}
+          VERIFY_CURRENT: ${{ inputs.verify_current }}
+          ERMA_SOURCE_KEY: ${{ secrets.ERMA_SOURCE_KEY }}
         run: |
-          $sha = ((git ls-remote --exit-code https://github.com/zmc1212/ctgu-campus-twin.git refs/heads/main) -split '\s+')[0]
-          if ($LASTEXITCODE -ne 0 -or $sha -notmatch '^[0-9a-f]{40}$') {
-            throw 'Cannot resolve the campus publishing branch'
+          $maps = Get-Content -LiteralPath publisher/tools/map-packs.json -Raw | ConvertFrom-Json -AsHashtable
+          $region = switch ($env:EVENT_NAME) {
+            'workflow_dispatch' { $env:REGION_INPUT }
+            'schedule' { $maps.Keys | Where-Object { $maps[$_].schedule -eq $env:EVENT_SCHEDULE } }
+            'push' { $maps.Keys | Where-Object { $env:EVENT_TAG.StartsWith($maps[$_].tagPrefix) } }
           }
-          $active = (Get-Content -LiteralPath state/current.json -Raw | ConvertFrom-Json).campusCommit
-          $needsRelease = ($sha -ne $active -or $env:EVENT_NAME -eq 'workflow_dispatch')
-          "sha=$sha" >> $env:GITHUB_OUTPUT
-          "changed=$($needsRelease.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
-      - if: steps.source.outputs.changed == 'true'
-        uses: actions/checkout@v6
-        with:
-          repository: zmc1212/ctgu-campus-twin
-          ref: ${{ steps.source.outputs.sha }}
-          path: campus
-          persist-credentials: false
-      - if: steps.source.outputs.changed == 'true'
+          if (-not $region -or -not $maps.Contains($region)) { throw 'Unknown map region' }
+          "region=$region" >> $env:GITHUB_OUTPUT
+          if ($env:VERIFY_CURRENT -eq 'true') {
+            'check=true' >> $env:GITHUB_OUTPUT
+            'deploy=false' >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          $config = $maps[$region]
+          $remote = "https://github.com/$($config.repository).git"
+          try {
+            if ($region -eq 'erma') {
+              if (-not $env:ERMA_SOURCE_KEY) { throw 'Private map source key is missing' }
+              $key = Join-Path $env:RUNNER_TEMP 'erma-source-key'
+              $hosts = Join-Path $env:RUNNER_TEMP 'erma-known-hosts'
+              [IO.File]::WriteAllText($key, $env:ERMA_SOURCE_KEY.TrimEnd() + "`n")
+              Remove-Item Env:ERMA_SOURCE_KEY
+              $github = Invoke-RestMethod https://api.github.com/meta
+              $github.ssh_keys | Where-Object { $_.StartsWith('ssh-ed25519 ') } |
+                ForEach-Object { "github.com $_" } | Set-Content -LiteralPath $hosts -Encoding ascii
+              $keyForSsh = $key.Replace('\', '/')
+              $hostsForSsh = $hosts.Replace('\', '/')
+              $env:GIT_SSH_COMMAND = "ssh -i '$keyForSsh' -o IdentitiesOnly=yes -o UserKnownHostsFile='$hostsForSsh' -o StrictHostKeyChecking=yes"
+              $remote = "git@github.com:$($config.repository).git"
+            }
+            $sha = ((git ls-remote --exit-code $remote refs/heads/main) -split '\s+')[0]
+            if ($LASTEXITCODE -ne 0 -or $sha -notmatch '^[0-9a-f]{40}$') {
+              throw 'Cannot resolve the map publishing branch'
+            }
+            $state = Get-Content -LiteralPath state/current.json -Raw | ConvertFrom-Json -AsHashtable
+            $active = if ($state.sourceCommits) { $state.sourceCommits[$region] }
+            if (-not $active) {
+              $active = if ($region -eq 'ctgu') { $state.campusCommit } else { $config.bootstrapSource }
+            }
+            $needsRelease = $sha -ne $active
+            if ($needsRelease) {
+              $sourceDir = Join-Path 'sources' $config.source
+              git init -q $sourceDir
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              git -C $sourceDir fetch --quiet --depth=1 $remote $sha
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              git -C $sourceDir checkout --quiet --detach FETCH_HEAD
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+            "sha=$sha" >> $env:GITHUB_OUTPUT
+            "check=$($needsRelease.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+            "deploy=$($needsRelease.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          } finally {
+            if ($key) { Remove-Item -LiteralPath $key -Force }
+            if ($hosts) { Remove-Item -LiteralPath $hosts -Force }
+          }
+      - if: steps.source.outputs.check == 'true'
         uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: publisher/package-lock.json
-      - if: steps.source.outputs.changed == 'true'
+      - if: steps.source.outputs.check == 'true'
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - if: steps.source.outputs.changed == 'true'
+      - if: steps.source.outputs.check == 'true'
         name: Install the exporter and browser checks
         working-directory: publisher
         run: |
           npm ci --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m pip install playwright==1.55.0
-      - if: steps.source.outputs.changed == 'true'
+      - if: steps.source.outputs.check == 'true'
         name: Build the candidate and verify desktop and touch
         working-directory: publisher
         env:
-          CAMPUS_SHA: ${{ steps.source.outputs.sha }}
+          MAP_SHA: ${{ steps.source.outputs.sha }}
+          REGION: ${{ steps.source.outputs.region }}
+          DEPLOY: ${{ steps.source.outputs.deploy }}
         run: |
-          python -B -u tools/publish-campus.py --state ../state --source ../campus --sha $env:CAMPUS_SHA --out ../site
-      - if: steps.source.outputs.changed == 'true'
+          if ($env:DEPLOY -eq 'true') {
+            python -B -u tools/publish-maps.py --state ../state --region $env:REGION --workspace ../sources --sha $env:MAP_SHA --out ../site
+          } else {
+            python -B -u tools/publish-maps.py --state ../state --region $env:REGION --verify-current
+          }
+      - if: steps.source.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
-      - if: steps.source.outputs.changed == 'true'
+      - if: steps.source.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4
         id: pages
-      - if: steps.pages.outcome == 'success' && steps.source.outputs.changed == 'true'
+      - if: steps.pages.outcome == 'success' && steps.source.outputs.deploy == 'true'
         name: Record the deployed snapshot
         run: |
           git -C state config user.name 'github-actions[bot]'

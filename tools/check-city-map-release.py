@@ -1,0 +1,83 @@
+"""Verify the currently selected city map using the game's regular inputs."""
+
+import argparse
+import os
+from urllib.parse import urljoin
+
+from playwright.sync_api import sync_playwright
+from qa_browser import launch_chrome
+
+
+def check(url, region, touch):
+    river = region == "riverfront"
+    name = "river" if river else "erma"
+    area = "river" if river else "street"
+    with sync_playwright() as playwright:
+        browser = launch_chrome(playwright)
+        page = browser.new_page(
+            viewport={"width": 844, "height": 390} if touch else {"width": 1024, "height": 576},
+            has_touch=touch, is_mobile=touch,
+            device_scale_factor=0.4 if os.environ.get("GITHUB_ACTIONS") == "true" else 1,
+        )
+        page.set_default_timeout(120000)
+        errors = []
+        loaded = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
+        page.on("response", lambda response: (
+            errors.append(f"{response.status} {response.url}") if response.status >= 400 else
+            loaded.append(response.url) if f"/assets/regions/{name}/" in response.url else None
+        ))
+        page.goto(urljoin(url, "?view=river") if river else url, wait_until="domcontentloaded")
+        page.locator("#loading").wait_for(state="hidden")
+        page.locator(f'#scene[data-area="{area}"][data-near="true"]').wait_for(timeout=240000)
+        if river:
+            page.locator('#scene[data-riverfront="original"][data-night="1.000"]').wait_for(timeout=240000)
+            assert any(url.endswith("/original.js") for url in loaded), loaded
+        else:
+            assert any(url.endswith("/region.json") for url in loaded), loaded
+            assert any(url.endswith(".glb") for url in loaded), loaded
+
+        canvas = page.locator("#scene")
+        page.evaluate("window.initialCanvas = document.querySelector('#scene')")
+        original_view = canvas.get_attribute("data-view")
+        box = page.locator("#view").bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        (page.touchscreen.tap if touch else page.mouse.click)(x, y)
+        page.wait_for_function("view => initialCanvas.dataset.view !== view", arg=original_view, polling=300)
+
+        start = canvas.evaluate("canvas => [Number(canvas.dataset.x), Number(canvas.dataset.z)]")
+        if touch:
+            cdp = page.context.new_cdp_session(page)
+            box = page.locator("[data-move=KeyW]").bounding_box()
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [
+                {"x": box["x"] + box["width"] / 2, "y": box["y"] + box["height"] / 2},
+            ]})
+        else:
+            canvas.focus()
+            page.keyboard.down("KeyW")
+        try:
+            page.wait_for_function(
+                "([x,z]) => Math.hypot(initialCanvas.dataset.x-x, initialCanvas.dataset.z-z) >= 0.75",
+                arg=start, polling=300,
+            )
+        finally:
+            if touch:
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            else:
+                page.keyboard.up("KeyW")
+        page.wait_for_load_state("networkidle")
+        assert len(page.frames) == 1 and page.evaluate("initialCanvas === document.querySelector('#scene')")
+        assert canvas.get_attribute("data-area") == area
+        assert not errors, errors
+        print(f"{region} {'touch' if touch else 'desktop'}: streamed map, shared view control and real walking passed", flush=True)
+        browser.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", required=True)
+    parser.add_argument("--region", choices=("erma", "riverfront"), required=True)
+    parser.add_argument("--touch", action="store_true")
+    args = parser.parse_args()
+    check(args.url, args.region, args.touch)
