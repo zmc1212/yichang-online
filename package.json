@@ -1,0 +1,19 @@
+{
+  "name": "yichang-online",
+  "version": "0.2.9",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --serve",
+    "import:maps": "node tools/import-maps.mjs",
+    "import:vehicles": "node tools/import-maps.mjs --vehicles-only"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "pngjs": "7.0.0"
+  }
+}

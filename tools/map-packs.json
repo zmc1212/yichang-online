@@ -1,0 +1,33 @@
+{
+  "ctgu": {
+    "source": "ctgu-campus-twin",
+    "watch": ["index.html", "data", "src"],
+    "entry": "assets/regions/ctgu/native",
+    "import": ["node", "tools/import-maps.mjs", "--campus-only"],
+    "checks": [
+      ["check-arrival-quests.py"],
+      ["check-arrival-quests.py", "--touch"]
+    ]
+  },
+  "erma": {
+    "source": "yichang-erma-road",
+    "watch": ["assets"],
+    "entry": "assets/regions/erma",
+    "import": ["node", "tools/import-maps.mjs", "--street-only"],
+    "checks": [
+      ["check-walk.py", "--quick", "--no-screenshots"],
+      ["check-walk.py", "--quick", "--touch", "--no-screenshots", "--output", "qa/walk-touch.json"],
+      ["check-river-night.py"]
+    ]
+  },
+  "riverfront": {
+    "source": "yichang-river-night",
+    "watch": ["src", "assets"],
+    "entry": "assets/regions/river",
+    "import": ["node", "tools/import-maps.mjs", "--river-only"],
+    "checks": [
+      ["check-river-night.py"],
+      ["check-river-night.py", "--touch", "--retry"]
+    ]
+  }
+}

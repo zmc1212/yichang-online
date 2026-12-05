@@ -1,0 +1,108 @@
+name: Verify and deploy campus map
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['campus-*']
+  schedule:
+    - cron: '13,43 * * * *'
+
+concurrency:
+  group: yichang-online-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: publisher
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: pages-state
+          path: state
+      - name: Resolve the published campus revision
+        id: source
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          $sha = ((git ls-remote --exit-code https://github.com/zmc1212/ctgu-campus-twin.git refs/heads/main) -split '\s+')[0]
+          if ($LASTEXITCODE -ne 0 -or $sha -notmatch '^[0-9a-f]{40}$') {
+            throw 'Cannot resolve the campus publishing branch'
+          }
+          $active = (Get-Content -LiteralPath state/current.json -Raw | ConvertFrom-Json).campusCommit
+          $needsRelease = ($sha -ne $active -or $env:EVENT_NAME -eq 'workflow_dispatch')
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+          "changed=$($needsRelease.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+      - if: steps.source.outputs.changed == 'true'
+        uses: actions/checkout@v6
+        with:
+          repository: zmc1212/ctgu-campus-twin
+          ref: ${{ steps.source.outputs.sha }}
+          path: campus
+          persist-credentials: false
+      - if: steps.source.outputs.changed == 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: publisher/package-lock.json
+      - if: steps.source.outputs.changed == 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - if: steps.source.outputs.changed == 'true'
+        name: Install the exporter and browser checks
+        working-directory: publisher
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install playwright==1.55.0
+      - if: steps.source.outputs.changed == 'true'
+        name: Build the candidate and verify desktop and touch
+        working-directory: publisher
+        env:
+          CAMPUS_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          python -B -u tools/publish-campus.py --state ../state --source ../campus --sha $env:CAMPUS_SHA --out ../site
+      - if: steps.source.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - if: steps.source.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4
+        id: pages
+      - if: steps.pages.outcome == 'success' && steps.source.outputs.changed == 'true'
+        name: Record the deployed snapshot
+        run: |
+          git -C state config user.name 'github-actions[bot]'
+          git -C state config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C state rm -r --ignore-unmatch -- releases index.html current.json .nojekyll
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item -LiteralPath site/releases,site/index.html,site/current.json,site/.nojekyll -Destination state -Recurse -Force
+          git -C state add -- releases index.html current.json .nojekyll
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C state diff --cached --quiet
+          if ($LASTEXITCODE -eq 1) {
+            git -C state commit -m 'Record verified Pages deployment'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            git -C state push origin HEAD:refs/heads/pages-state
+          } elseif ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
