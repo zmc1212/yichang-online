@@ -20,8 +20,8 @@
     "sha256": "52eb8c6dd2a606cdff0a7ce2e8a71d71832bf5c4619999aa7f7d2fce36fd0deb"
   },
   "assets/regions/ctgu/native/approach.js": {
-    "bytes": 2370178,
-    "sha256": "863b525fa90030675ced078bc708da47a41b3b7497811e1a0abf661b1954aa7c"
+    "bytes": 2370457,
+    "sha256": "8f7824ec99959798a5da5223ec9c00b41225a541af1db4bff6d4a6b5edd073cb"
   },
   "assets/regions/ctgu/native/bio-history-photos.js": {
     "bytes": 455016,
@@ -153,7 +153,7 @@
   },
   "assets/regions/erma/clearance.gz": {
     "bytes": 26770,
-    "sha256": "fa5eb60d3eb527632b982f3c1c3a241d5b126dcafec849c629af2af281c9868a"
+    "sha256": "b2157d5cee94a75e7f37bdb5a50f570cf3be7aae0769f198c25019632d52a651"
   },
   "assets/regions/erma/daylight.jpg": {
     "bytes": 34594,
@@ -169,11 +169,11 @@
   },
   "assets/regions/erma/ground.gz": {
     "bytes": 69523,
-    "sha256": "a73fe00e0d92c810491aa5795d7a81d47982ac120fbe11047092a4f138c4aa2f"
+    "sha256": "46648f32e5b5570254b42a78155db10e445e69d32d331a45d9de68d597f8da54"
   },
   "assets/regions/erma/junction.gz": {
     "bytes": 226951,
-    "sha256": "1b1d0b2810d5837f696cdd9de7e246bd45e76e7de7c57c1593bf8a788c59eecd"
+    "sha256": "3287cf2d50065e12cbde17a5e7aef41261dbddcef85114d6fdab016504bf8a1e"
   },
   "assets/regions/erma/opening-sky.jpg": {
     "bytes": 1580,
