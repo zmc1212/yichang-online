@@ -43,8 +43,15 @@ def check(url, region, touch):
                 arg=area, polling=300, timeout=near_timeout,
             )
         except Exception:
-            print("Map readiness:", page.locator("#scene").evaluate("canvas => ({...canvas.dataset})"),
-                  "errors:", errors[-10:], "warnings:", warnings[-10:], flush=True)
+            progress = page.evaluate("""() => ({
+                canvas: {...document.querySelector('#scene')?.dataset},
+                details: performance.getEntriesByType('mark').map(mark => mark.name)
+                    .filter(name => name.includes('ready')).slice(-12),
+                blocks: performance.getEntriesByType('resource').map(entry => entry.name)
+                    .filter(name => name.includes('/blocks/')).map(name => name.split('/').pop()).slice(-12),
+            })""")
+            print("Map readiness:", progress, "errors:", errors[-10:],
+                  "warnings:", warnings[-10:], flush=True)
             raise
         if river:
             page.locator('#scene[data-riverfront="original"][data-night="1.000"]').wait_for(timeout=240000)

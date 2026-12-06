@@ -24,7 +24,11 @@ concurrency:
 
 jobs:
   publish:
-    runs-on: windows-latest
+    runs-on: >-
+      ${{ (startsWith(github.ref_name, 'erma-') ||
+          (github.event_name == 'workflow_dispatch' && inputs.region == 'erma') ||
+          (github.event_name == 'schedule' && github.event.schedule == '23,53 * * * *'))
+          && 'ubuntu-24.04' || 'windows-latest' }}
     timeout-minutes: 25
     permissions:
       contents: write
@@ -80,6 +84,10 @@ jobs:
               $hosts = Join-Path $env:RUNNER_TEMP 'erma-known-hosts'
               [IO.File]::WriteAllText($key, $env:ERMA_SOURCE_KEY.TrimEnd() + "`n")
               Remove-Item Env:ERMA_SOURCE_KEY
+              if ($IsLinux) {
+                chmod 600 $key
+                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              }
               # https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
               'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' |
                 Set-Content -LiteralPath $hosts -Encoding ascii
