@@ -40,6 +40,19 @@ def install_renderer(baseline, stage):
     copy2(release.GAME / "src/visual-renderer.js", stage / "assets/visual-renderer.js")
 
 
+def republish(state, output):
+    current = release.current(state)["release"]
+    for snapshot in (state / "releases").iterdir():
+        recorded = json.loads((snapshot / "files.json").read_text(encoding="utf-8"))
+        if release.inventory(snapshot, SITE_FILES) != recorded:
+            raise ValueError(f"已验收版本的文件校验失败：{snapshot.name}")
+    if not (state / "releases" / current / "files.json").is_file():
+        raise ValueError("已验收版本缺少文件清单")
+    output.mkdir()
+    release.copy_paths(state, output, ("current.json", "index.html", ".nojekyll", "releases"))
+    print(f"Restoring verified Pages snapshot {current}", flush=True)
+
+
 def prepare(state, region, workspace, commit, output, verify_current):
     previous = release.current(state)
     baseline = state / "releases" / previous["release"]
@@ -126,6 +139,11 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path)
     parser.add_argument("--verify-current", action="store_true")
     args = parser.parse_args()
+    if args.region == "republish":
+        if not args.out or args.verify_current:
+            parser.error("恢复已验收版本需要 --out")
+        republish(args.state.resolve(), args.out.resolve())
+        raise SystemExit
     if not args.verify_current and not (args.sha and args.out and (args.workspace or args.region == "runtime")):
         parser.error("构建候选版需要 --sha 和 --out，替换地图另须 --workspace")
     prepare(

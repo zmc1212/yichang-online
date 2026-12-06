@@ -5,7 +5,7 @@ on:
     inputs:
       region:
         type: choice
-        options: [ctgu, erma, riverfront, runtime]
+        options: [ctgu, erma, riverfront, runtime, republish]
         default: ctgu
       verify_current:
         description: Check the current public map without deploying
@@ -26,7 +26,7 @@ jobs:
   publish:
     runs-on: >-
       ${{ (startsWith(github.ref_name, 'erma-') ||
-          (github.event_name == 'workflow_dispatch' && (inputs.region == 'erma' || inputs.region == 'runtime')) ||
+          (github.event_name == 'workflow_dispatch' && (inputs.region == 'erma' || inputs.region == 'runtime' || inputs.region == 'republish')) ||
           (github.event_name == 'schedule' && github.event.schedule == '23,53 * * * *'))
           && 'ubuntu-24.04' || 'windows-latest' }}
     timeout-minutes: 25
@@ -67,6 +67,13 @@ jobs:
             'workflow_dispatch' { $env:REGION_INPUT }
             'schedule' { $maps.Keys | Where-Object { $maps[$_].schedule -eq $env:EVENT_SCHEDULE } }
             'push' { $maps.Keys | Where-Object { $env:EVENT_TAG.StartsWith($maps[$_].tagPrefix) } }
+          }
+          if ($region -eq 'republish' -and $env:EVENT_NAME -eq 'workflow_dispatch') {
+            if ($env:VERIFY_CURRENT -eq 'true') { throw 'Republish requires deployment mode' }
+            'region=republish' >> $env:GITHUB_OUTPUT
+            'check=true' >> $env:GITHUB_OUTPUT
+            'deploy=true' >> $env:GITHUB_OUTPUT
+            exit 0
           }
           if ($region -eq 'runtime' -and $env:EVENT_NAME -eq 'workflow_dispatch') {
             $revision = (git -C publisher rev-parse HEAD).Trim()
@@ -165,12 +172,17 @@ jobs:
           }
       - if: steps.source.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v4
+        id: artifact
         with:
           path: site
       - if: steps.source.outputs.deploy == 'true'
-        uses: actions/deploy-pages@v4
+        name: Deploy and verify the public version
         id: pages
-      - if: steps.pages.outcome == 'success' && steps.source.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT: ${{ steps.artifact.outputs.artifact_id }}
+        run: python -B -u publisher/tools/deploy-pages.py site/current.json $env:PAGES_ARTIFACT
+      - if: steps.pages.outcome == 'success' && steps.source.outputs.deploy == 'true' && steps.source.outputs.region != 'republish'
         name: Record the deployed snapshot
         run: |
           git -C state config user.name 'github-actions[bot]'
