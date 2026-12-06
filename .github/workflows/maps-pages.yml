@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.event_name != 'push' || !startsWith(github.ref_name, 'campus-deploy-')
     runs-on: >-
       ${{ (startsWith(github.ref_name, 'erma-') ||
           (github.event_name == 'workflow_dispatch' && (inputs.region == 'erma' || inputs.region == 'runtime' || inputs.region == 'republish')) ||

@@ -18,11 +18,14 @@ if ($previous) {
 git -C state config user.name 'github-actions[bot]'
 git -C state config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 $commit = (git -C state commit-tree $tree -p $parent -m "Pages deployment $env:GITHUB_RUN_ID/$env:GITHUB_RUN_ATTEMPT").Trim()
-git -C state push --quiet origin "${commit}:$target"
+# The Pages environment authorizes release tags. Keep the build branch separate
+# from the tag used to deploy the verified artifact.
+$tag = "campus-deploy-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+git -C state push --quiet --atomic origin "${commit}:$target" "${commit}:refs/tags/$tag"
 
 $manifest = (Get-FileHash -LiteralPath site/current.json -Algorithm SHA256).Hash.ToLowerInvariant()
 $repo = $env:GITHUB_REPOSITORY
-gh workflow run $workflow --repo $repo --ref $branch -f "source_run=$env:GITHUB_RUN_ID" -f "manifest_sha=$manifest"
+gh workflow run $workflow --repo $repo --ref $tag -f "source_run=$env:GITHUB_RUN_ID" -f "manifest_sha=$manifest"
 
 $deadline = (Get-Date).AddMinutes(2)
 do {
