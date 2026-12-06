@@ -1,5 +1,5 @@
 {
-  "release": "6fddc52bf74d549b7d2fcae6",
+  "release": "54d5728c2088c3ca6c6ae15c",
   "sources": {
     "game": "f4c8e8752e575c5729c29e0113bcc3b62322e24967f878ae983b76eedac9462f",
     "ctgu": "48f56fa65012c514465cdc4865ab99b74541ef53b19d8f680204e19de6a97d11",
@@ -9,7 +9,11 @@
   "maps": {
     "ctgu": "84f9af1a6bfe5a573eb6c5a2309f602fb6deb3fb94b86bcd37a2deec0a2f8c06",
     "erma": "404a0ec88568c65c64ada74b89207de44a8249c00b3d6ef3c9179a978c96f868",
-    "riverfront": "e340357e56ad527e241ae4162c4cc64a8567e4e94f02b1f1e4c350fd3803d34a"
+    "riverfront": "5845084fef6e2d5a0a92a5601435a43fdff46fc3496926efe50a646c73b52209"
   },
-  "campusCommit": "7543544b678d61562c5ccff59b3691fcd3ac7837"
+  "campusCommit": "7543544b678d61562c5ccff59b3691fcd3ac7837",
+  "sourceCommits": {
+    "ctgu": "7543544b678d61562c5ccff59b3691fcd3ac7837",
+    "riverfront": "9833eb07ff613e1b890a511f5ee276bad43e73ac"
+  }
 }

@@ -1,0 +1,894 @@
+{
+  "index.html": {
+    "bytes": 10950,
+    "sha256": "5e8b09dff283884d6602dab51495efa744c600cb266ba9afc46b321e8a735401"
+  },
+  "style.css": {
+    "bytes": 19303,
+    "sha256": "f68d46d2fd929447193ef5a25c1a8b90c6eec896e6920326a41a9191aecb492b"
+  },
+  "assets/game.js": {
+    "bytes": 130459,
+    "sha256": "30e61fa41d144f6bef7c64558618cf4d6682fd093c039c503005f350616b5fab"
+  },
+  "assets/meshopt_decoder.module.js": {
+    "bytes": 24850,
+    "sha256": "01f48524f4bac6141eaba07e94cc36e7ee56f311796fa6117c159842941b0468"
+  },
+  "assets/people/remy.glb": {
+    "bytes": 3627508,
+    "sha256": "52eb8c6dd2a606cdff0a7ce2e8a71d71832bf5c4619999aa7f7d2fce36fd0deb"
+  },
+  "assets/regions/ctgu/native/approach.js": {
+    "bytes": 2370178,
+    "sha256": "863b525fa90030675ced078bc708da47a41b3b7497811e1a0abf661b1954aa7c"
+  },
+  "assets/regions/ctgu/native/bio-history-photos.js": {
+    "bytes": 455016,
+    "sha256": "510c0b2ef97bfd0e59836ad6b6d24e296cbc4e9b882ef86d6288b39fab9d642c"
+  },
+  "assets/regions/ctgu/native/bio-relief-imagery.js": {
+    "bytes": 184425,
+    "sha256": "3c951f52fa3b71bf6fd32eb88f2865f604f1f24d7de7d61b8f6c29694b01d664"
+  },
+  "assets/regions/ctgu/native/gate.js": {
+    "bytes": 943716,
+    "sha256": "8658430b2ad45794993b58945a5b9d878aeaad5764633a1757f3d58a49c19049"
+  },
+  "assets/regions/ctgu/native/ningju-reflection.js": {
+    "bytes": 19446,
+    "sha256": "fb2668a729102c1d38fd905e527b51bf2d1cc6fce94fc2bc77ad5e16afe174da"
+  },
+  "assets/regions/ctgu/native/north-gate-reference.js": {
+    "bytes": 1341799,
+    "sha256": "249678722660d7446f15b924e155b941740519320981659927ba836ed0b74640"
+  },
+  "assets/regions/ctgu/native/plaza-surfaces.js": {
+    "bytes": 150812,
+    "sha256": "b5541f12b9bd657665a8631bf9b694fd4eeda7380c45b1f4e76c452cd8d28ae1"
+  },
+  "assets/regions/ctgu/native/reflection-probes.js": {
+    "bytes": 103379,
+    "sha256": "aaa4490dd5788e9c6ce061900b0d054fed383df47c80e61d24f9b6b485b7739c"
+  },
+  "assets/regions/ctgu/native/rock-texture.js": {
+    "bytes": 188953,
+    "sha256": "d517fa4b0fbcd10fce2cf2274bca28899690c2e0299fc71614cf4bb50def17c4"
+  },
+  "assets/regions/ctgu/native/yifu-details.js": {
+    "bytes": 116786,
+    "sha256": "224e62f6f0e5e0be29b8d5261a288a325dd09be6bc41f9d70a0c77d2246f24ef"
+  },
+  "assets/regions/erma/blocks/-1_-1-1.glb": {
+    "bytes": 2327616,
+    "sha256": "176a753e711bb455a8028008a134cc2890bea697fa6f342d90ac60e52b06ea82"
+  },
+  "assets/regions/erma/blocks/-1_-1-2.glb": {
+    "bytes": 5406452,
+    "sha256": "c52253a7a7726bfab82a299f2bc5c7243a3258f284ad277fac52ddae8fa2e58e"
+  },
+  "assets/regions/erma/blocks/-1_-1-5.glb": {
+    "bytes": 2606812,
+    "sha256": "48245022fb4885d2ca0032a6250c700e9f5fb732ff08dc64b701fa371460dfc1"
+  },
+  "assets/regions/erma/blocks/-1_-1-beforeSpring.glb": {
+    "bytes": 682048,
+    "sha256": "1fa90cbc244596f912a0dbef29c238a73b2475b4d341f549a91c2712ca42e2c3"
+  },
+  "assets/regions/erma/blocks/-1_-1-opening.glb": {
+    "bytes": 720012,
+    "sha256": "d34b8ee495b33860e5866b11b50eef8c6dbad40dba0bf55d88b052a6e04a1148"
+  },
+  "assets/regions/erma/blocks/-1_0-0.glb": {
+    "bytes": 4196408,
+    "sha256": "2ae06d8cc190c716ec36926b4b8e46a32bf6937ca698802c9179807c59239083"
+  },
+  "assets/regions/erma/blocks/-1_0-1.glb": {
+    "bytes": 2268168,
+    "sha256": "d3d3e18bf46f7a47d98ac19717c4849d19fec3258f55b8d863b98b74b08500ca"
+  },
+  "assets/regions/erma/blocks/-1_0-2.glb": {
+    "bytes": 6095808,
+    "sha256": "83f56d6eaf76e1ad451277b4bda32f9806c49984e9fe000924220e549fa3636f"
+  },
+  "assets/regions/erma/blocks/-1_0-3.glb": {
+    "bytes": 3612456,
+    "sha256": "cd65094537a292c49fa9bebcbae0309131d55aae707fe0c1bb0849d46f1eb000"
+  },
+  "assets/regions/erma/blocks/-1_0-opening.glb": {
+    "bytes": 16424,
+    "sha256": "f92719d9e917fdcfc2e51b201fcd334d977f08ea5907a2e2c83dfc6cba97eadf"
+  },
+  "assets/regions/erma/blocks/-2_-1.glb": {
+    "bytes": 5558824,
+    "sha256": "0954c3a270bd5f0f1c63bec1f94a1965173c7c1fd14f1f5935c44d6ae36ae223"
+  },
+  "assets/regions/erma/blocks/-2_0-0.glb": {
+    "bytes": 964284,
+    "sha256": "844175d64dbebfcf1167dadb832cc94688eda368ab9ee109d0d834343e290f72"
+  },
+  "assets/regions/erma/blocks/-2_0-1.glb": {
+    "bytes": 91012,
+    "sha256": "7fcba0a6e926c911844a18632995e27877a74efc9866ec99cf8b6f0aaa63fd6c"
+  },
+  "assets/regions/erma/blocks/-2_0-2.glb": {
+    "bytes": 4116308,
+    "sha256": "2b8f83fedf313b04384ca342cf59039054647dbe319d38aef006d097244c8d99"
+  },
+  "assets/regions/erma/blocks/-2_0-3.glb": {
+    "bytes": 2455420,
+    "sha256": "5f12498de9b7f3176a950447f25d92186698e40bb13a8f93050daa00736f7cd4"
+  },
+  "assets/regions/erma/blocks/avenue-storefronts.glb": {
+    "bytes": 271888,
+    "sha256": "a77050036e3479b621d0f59feb5bc247f59b3a7cfd6a58343423c12127b30e7c"
+  },
+  "assets/regions/erma/blocks/continuous-ground.glb": {
+    "bytes": 119816,
+    "sha256": "be7f9e51a64077db9a2d6d2333ae1e6a30a9386196d88137301d711c1cff4db2"
+  },
+  "assets/regions/erma/blocks/riverside-shops.glb": {
+    "bytes": 325904,
+    "sha256": "51965ae66fdba0b7dbdd7f243766e48fcccc207c0900aba8be713d6d3c6f9eac"
+  },
+  "assets/regions/erma/blocks/tree-1-mid.glb": {
+    "bytes": 84156,
+    "sha256": "4aad63726d901f34de11274a86049e6180523608f004088fd1bd1dbe25dacb3e"
+  },
+  "assets/regions/erma/blocks/tree-1.glb": {
+    "bytes": 307524,
+    "sha256": "b9abdae1e8e9de4027fc21c5b72e1d37d1270dbe0d1f553860ceed9ceb4068d8"
+  },
+  "assets/regions/erma/blocks/tree-2-mid.glb": {
+    "bytes": 91560,
+    "sha256": "042cac7db5cd546a8a12f3721583c6af09adfbc3b46a1f5ffe703cddba72b05e"
+  },
+  "assets/regions/erma/blocks/tree-3-mid.glb": {
+    "bytes": 99832,
+    "sha256": "be2c6e40449a50adc52cf172a833913f7106814948fbd7da11d1a231e1e10b92"
+  },
+  "assets/regions/erma/blocks/tree-3.glb": {
+    "bytes": 360252,
+    "sha256": "8a277edaa30091ab782c82191214af7c6e58e16f29dc39dd2eb854e503962cf2"
+  },
+  "assets/regions/erma/clearance.gz": {
+    "bytes": 26770,
+    "sha256": "fa5eb60d3eb527632b982f3c1c3a241d5b126dcafec849c629af2af281c9868a"
+  },
+  "assets/regions/erma/daylight.jpg": {
+    "bytes": 34594,
+    "sha256": "5f3521b1aafd75e8a52513f9ae003ca7b9458943cf5e0f09102fb72ed9459480"
+  },
+  "assets/regions/erma/details-walk.glb": {
+    "bytes": 246432,
+    "sha256": "9f74d81f8485082256e66d57456810c40adf1627b42b84a5fca8161045980f4f"
+  },
+  "assets/regions/erma/district-walk.glb": {
+    "bytes": 1618136,
+    "sha256": "128f53469a83cbe93e0c74fae41f8723c90880b5928cedf19e8e9700afef25d8"
+  },
+  "assets/regions/erma/ground.gz": {
+    "bytes": 69523,
+    "sha256": "a73fe00e0d92c810491aa5795d7a81d47982ac120fbe11047092a4f138c4aa2f"
+  },
+  "assets/regions/erma/junction.gz": {
+    "bytes": 226951,
+    "sha256": "1b1d0b2810d5837f696cdd9de7e246bd45e76e7de7c57c1593bf8a788c59eecd"
+  },
+  "assets/regions/erma/opening-sky.jpg": {
+    "bytes": 1580,
+    "sha256": "fe44d11d4d7f0729bfa236e1892c340c2c0e02164f7cbab2bc39f7dfaa1306f6"
+  },
+  "assets/regions/erma/reflection-junction.jpg": {
+    "bytes": 120230,
+    "sha256": "ac4eed8610b91c61f6c90ded6beb199294863111c849ed6512584363d3f2bad4"
+  },
+  "assets/regions/erma/reflection-terrace.jpg": {
+    "bytes": 161850,
+    "sha256": "77df9952d6a0878f9a4c67e3609bf4417b8caa1e5811b19a6c927bab85674234"
+  },
+  "assets/regions/erma/region.json": {
+    "bytes": 7047,
+    "sha256": "6f637355f6b5d08bf849578d7589fb149c1b910e55c6a559f33ae52cfd481774"
+  },
+  "assets/regions/erma/river-mouth-light.jpg": {
+    "bytes": 1648,
+    "sha256": "fbdb6a8c4185f8c553a600015cab5e6c095d4ae8ac1ef30148e46afde9d05c1c"
+  },
+  "assets/regions/erma/start.webp": {
+    "bytes": 99488,
+    "sha256": "20f2d4e60a92263d0011380f595a2d51c9a480b5ca223cb25f7227bd37e57c2e"
+  },
+  "assets/regions/erma/surfaces/asphalt_02-color-n.jpg": {
+    "bytes": 604083,
+    "sha256": "e0d3c6171be8d970447606c7ce68f4f26686dda2dd25e7c7b8d0c8f65bcde63b"
+  },
+  "assets/regions/erma/surfaces/asphalt_02-color-r.jpg": {
+    "bytes": 322409,
+    "sha256": "9794d0301b63cd33e16f3eb049657b5cc89f57b2ffa61424ca360e38fe520b58"
+  },
+  "assets/regions/erma/surfaces/asphalt_02-color.jpg": {
+    "bytes": 450997,
+    "sha256": "1409acce88c0e6769a5cba15a037d98d59d20982ee56d1dee0de093ad3480158"
+  },
+  "assets/regions/erma/surfaces/bakery-asphalt-normal.jpg": {
+    "bytes": 2335,
+    "sha256": "ed1293dce7068abf77506dbd3a8b7c8f448c0d28e0998140c29e35ec95c1193e"
+  },
+  "assets/regions/erma/surfaces/bakery-asphalt.jpg": {
+    "bytes": 1918,
+    "sha256": "759b7afe4bc0e40a638ea56c0126ccb66424978ad8225c408d278e8a974b864c"
+  },
+  "assets/regions/erma/surfaces/brick-115-n.jpg": {
+    "bytes": 46611,
+    "sha256": "58b6bde7521a05b7cb56472d18362d64b8b847cfd51533645c6494f3b89c252f"
+  },
+  "assets/regions/erma/surfaces/brick-115.jpg": {
+    "bytes": 22558,
+    "sha256": "6a5bf4ce822976991fd4c92b29e9f5324aa35d6bf089f56203917cd5b5295564"
+  },
+  "assets/regions/erma/surfaces/brick-15-n.jpg": {
+    "bytes": 28814,
+    "sha256": "65ecb9ee345e0639e12005f17aae86a0fe5d9616cc1b4f61525fb8413475ea86"
+  },
+  "assets/regions/erma/surfaces/brick-15.jpg": {
+    "bytes": 13670,
+    "sha256": "ecd61846c0c75d09c090404f86493b808b33101516a869d658c34b4686da7c7d"
+  },
+  "assets/regions/erma/surfaces/brick-17-n.jpg": {
+    "bytes": 27405,
+    "sha256": "40cbbb255a80c30d778d2c27e667a998d00933803af51e09106f6a01e29771ff"
+  },
+  "assets/regions/erma/surfaces/brick-17.jpg": {
+    "bytes": 11496,
+    "sha256": "92784dc3a12d4f0afede9ff1edd70748b04f87730143f24ba74946d53f4c1a58"
+  },
+  "assets/regions/erma/surfaces/brick-20-n.jpg": {
+    "bytes": 44820,
+    "sha256": "b67cb3838c3a0e03df3c2254a43eef1e383d2a34dabf2ad7b6073a7857a35c8a"
+  },
+  "assets/regions/erma/surfaces/brick-20.jpg": {
+    "bytes": 24658,
+    "sha256": "d0700cae6aaa19dbe0b9e3d61d612ab9cfa183804089fed9128f97ccff6b772f"
+  },
+  "assets/regions/erma/surfaces/brick-22-n.jpg": {
+    "bytes": 40589,
+    "sha256": "33de4a1de97a64c4083cdc6746231c5d1aa7a3410fbd008a76cc2c4b6515f28a"
+  },
+  "assets/regions/erma/surfaces/brick-22.jpg": {
+    "bytes": 20198,
+    "sha256": "1a6139e62b82c2c2d62cb4033f29a1f100a081cfa0d6249b6964f85773111559"
+  },
+  "assets/regions/erma/surfaces/brick-34-n.jpg": {
+    "bytes": 46425,
+    "sha256": "b9e43311d38632f503f06d21682b1eb168bc0c76d034281bf726f42f927e6b33"
+  },
+  "assets/regions/erma/surfaces/brick-34.jpg": {
+    "bytes": 24065,
+    "sha256": "421d34114157bdaefe13d059b6eba9043c01b8ef2a2c6965df6f8292771dff10"
+  },
+  "assets/regions/erma/surfaces/brick-35-n.jpg": {
+    "bytes": 41237,
+    "sha256": "1ca447a3f39abbbba0e3cab1740f3e778c3a4314f43d8fb88049478673d51360"
+  },
+  "assets/regions/erma/surfaces/brick-35.jpg": {
+    "bytes": 17748,
+    "sha256": "09ccd65c878ba51e953a1ee99fd66c0b4d1747d0d633d267bfb96d5b7da1eaec"
+  },
+  "assets/regions/erma/surfaces/brick-36-n.jpg": {
+    "bytes": 36636,
+    "sha256": "16595b39e673b71dc006951a6a62c980b1bdfab9e690d53ef8b109ea3edd40de"
+  },
+  "assets/regions/erma/surfaces/brick-36.jpg": {
+    "bytes": 16938,
+    "sha256": "1b2874bda0b5710095b29a20d94b22949ad38c6c5793762a76fd84480351daad"
+  },
+  "assets/regions/erma/surfaces/brick-40-n.jpg": {
+    "bytes": 42196,
+    "sha256": "3bc70209655f2495889d32136969b76dea8ccbcdc6524cbf17c1da0d56bd1149"
+  },
+  "assets/regions/erma/surfaces/brick-40.jpg": {
+    "bytes": 19074,
+    "sha256": "27af320c2f2cfefe8c23aa0e2f74b72b35465b819b9149cc6350360390317035"
+  },
+  "assets/regions/erma/surfaces/brick-41-n.jpg": {
+    "bytes": 47430,
+    "sha256": "17d218c821339584a1577161d714a267796d0a7966ecff2ca244e07f535c1a60"
+  },
+  "assets/regions/erma/surfaces/brick-41.jpg": {
+    "bytes": 24872,
+    "sha256": "918010f1ddffdd50c81a985c3c9ad6fab1fdd0759945e81bd8367f889679d3a0"
+  },
+  "assets/regions/erma/surfaces/brick-42-n.jpg": {
+    "bytes": 39130,
+    "sha256": "a596e48c57c1aada070aa9fc48a44c4fbe645490442c459949644721693a90e6"
+  },
+  "assets/regions/erma/surfaces/brick-42.jpg": {
+    "bytes": 18799,
+    "sha256": "36e733fa7d2a2a354a46fbee01b608d838c37711a3a1ae4e28479cc5d9bb8f3a"
+  },
+  "assets/regions/erma/surfaces/brick-6-n.jpg": {
+    "bytes": 35932,
+    "sha256": "98927cb1db74eb44d4fcc4f55b00f444e770c06ace4850c3c0468ea501c9071b"
+  },
+  "assets/regions/erma/surfaces/brick-6.jpg": {
+    "bytes": 17695,
+    "sha256": "0776016916c91bfd7fbe390927c3bdbfe5cc78795acd4789048a422c4e1c2dd6"
+  },
+  "assets/regions/erma/surfaces/brick-7-n.jpg": {
+    "bytes": 40954,
+    "sha256": "2feb6d92a5b528c464eca064b5a9c418536bf14087ad84893676118871caf08e"
+  },
+  "assets/regions/erma/surfaces/brick-7.jpg": {
+    "bytes": 20472,
+    "sha256": "33ed9e8aaf2a12359c6810e3beafc5efc34817fcc8ffd4a79912af15b2a13573"
+  },
+  "assets/regions/erma/surfaces/brick-8-n.jpg": {
+    "bytes": 60177,
+    "sha256": "13470c0be91b7128ddfd7c9ab83cd9f8e44be3028257474072b6b9ac4970beae"
+  },
+  "assets/regions/erma/surfaces/brick-8.jpg": {
+    "bytes": 36623,
+    "sha256": "d06d8e87e81c0d3b55c4b254d792dd471d7aebbf06ef2267c6b6ac7df9a21d29"
+  },
+  "assets/regions/erma/surfaces/concrete_pavement-color-n.jpg": {
+    "bytes": 465841,
+    "sha256": "c79d247f191ec34a1fa595c4596aa989027b05682a1c86ee3c092877f05f196e"
+  },
+  "assets/regions/erma/surfaces/concrete_pavement-color-r.jpg": {
+    "bytes": 93328,
+    "sha256": "9b717ad52b9bccde3436588d08e8d008a62a76f1ca5929ba2e0f6e47d9012d9b"
+  },
+  "assets/regions/erma/surfaces/concrete_pavement-color.jpg": {
+    "bytes": 323144,
+    "sha256": "fcaffdcab2c051519a4cbf12d609198e6da019859bd7753e73e7680e0427ca5e"
+  },
+  "assets/regions/erma/surfaces/concrete_wall_008-color-n.jpg": {
+    "bytes": 77409,
+    "sha256": "d39f2991e2cbaed31847da728d902a2451b9f980f90d73f44a7f5e91cef21a54"
+  },
+  "assets/regions/erma/surfaces/concrete_wall_008-color-r.jpg": {
+    "bytes": 37495,
+    "sha256": "de3d841e3a554178aa704434ce48c3539b5724a78a2a4a5c90ecf7b42b6d1a3f"
+  },
+  "assets/regions/erma/surfaces/concrete_wall_008-color.jpg": {
+    "bytes": 167533,
+    "sha256": "4906f2ffd0f52611d54a3204775d208cab74f432dc08c957ddeb9fc9c5eebd33"
+  },
+  "assets/regions/erma/surfaces/connector-left-grain-normal.jpg": {
+    "bytes": 14246,
+    "sha256": "16e11babb2136090339e826221c930f695d4c776ca593694d4333031d6260fc6"
+  },
+  "assets/regions/erma/surfaces/connector-left-grain.jpg": {
+    "bytes": 5724,
+    "sha256": "647e16652459946e5ad47b20ff20e2477ccf7bb298cc341b94c9e045c26f7a4d"
+  },
+  "assets/regions/erma/surfaces/connector-right-grain-normal.jpg": {
+    "bytes": 13731,
+    "sha256": "fb3457cc3ff1fb86fe8079a8267bffb4e80299bf9d41c8c72cda0b8748b470a8"
+  },
+  "assets/regions/erma/surfaces/connector-right-grain.jpg": {
+    "bytes": 5227,
+    "sha256": "8ebb7d1a954b2598355bbfea1c5f2ea9415108a9e11ba418121b53d3fa62c303"
+  },
+  "assets/regions/erma/surfaces/district-granite-n.jpg": {
+    "bytes": 388914,
+    "sha256": "b6c805b9419691108ded5b2e864be8007cef50ea24663f31301d1d30d9d35348"
+  },
+  "assets/regions/erma/surfaces/district-granite.jpg": {
+    "bytes": 99864,
+    "sha256": "e4218c68669f2002eafb192bb65dada77f036dcffd00b21ccf010e81903241b8"
+  },
+  "assets/regions/erma/surfaces/district-iron-n.jpg": {
+    "bytes": 424406,
+    "sha256": "cd3466780c589385fd84f3ac7bf485aeae305158713df994325ed4c1fc3dacd3"
+  },
+  "assets/regions/erma/surfaces/district-iron.jpg": {
+    "bytes": 75449,
+    "sha256": "8e73fdecfe60482ee229c112cc399b1df1f222cfdfdfecb1a479312406b57917"
+  },
+  "assets/regions/erma/surfaces/district-lime-n.jpg": {
+    "bytes": 535140,
+    "sha256": "94b66a4763fa58c34c33e28a4ff1de19bf741c600dca2851cfb263304e6db657"
+  },
+  "assets/regions/erma/surfaces/district-lime.jpg": {
+    "bytes": 70716,
+    "sha256": "e2e709943f584bb178575d3b21bf0a3b7ad9040248127ba43b59812c1d702bf7"
+  },
+  "assets/regions/erma/surfaces/district-limestone-n.jpg": {
+    "bytes": 520095,
+    "sha256": "483cff4875d89491d90259c6b29e3889ad7f40237c0e1c49027ea25a1af43e3e"
+  },
+  "assets/regions/erma/surfaces/district-limestone.jpg": {
+    "bytes": 47157,
+    "sha256": "40f6b6930a363f926979e354cf8d7a985bae2c52997d568f6cea265ce848cdd1"
+  },
+  "assets/regions/erma/surfaces/district-masonry-n.jpg": {
+    "bytes": 464240,
+    "sha256": "f73a77a8d7007691f712592935be3f18f1943f0a69b9530c06ef2a1434a12041"
+  },
+  "assets/regions/erma/surfaces/district-masonry.jpg": {
+    "bytes": 77331,
+    "sha256": "6beaf8bada02fb094312ab1c0b7dfc271232eebd0bb43e737187a9fe9844e361"
+  },
+  "assets/regions/erma/surfaces/district-roof-n.jpg": {
+    "bytes": 440811,
+    "sha256": "00466b6a74a7e094a11b610ee5f3dd6f7061c289e56cc4574397de7af39660d2"
+  },
+  "assets/regions/erma/surfaces/district-roof.jpg": {
+    "bytes": 74181,
+    "sha256": "745a64353fbdceb1bbfc79a19d2230f01eadb5e7a736e33d8bac63e849a5070f"
+  },
+  "assets/regions/erma/surfaces/district-street-plaster-n.jpg": {
+    "bytes": 611968,
+    "sha256": "92d2e223b0c65cf3daa7405d037bfc731494f1ef1f9e651e44e4dad1e1a5a840"
+  },
+  "assets/regions/erma/surfaces/district-street-plaster.jpg": {
+    "bytes": 23694,
+    "sha256": "094eace51eec910235f0c0e2878674c05ab8c55d90471eaf0792aadd9e3f40f9"
+  },
+  "assets/regions/erma/surfaces/district-terracotta-n.jpg": {
+    "bytes": 424675,
+    "sha256": "7fdf90f0388db94f19fc63489a7dde1770def76bed34ef121f4c4afbce1e0f49"
+  },
+  "assets/regions/erma/surfaces/district-terracotta.jpg": {
+    "bytes": 53628,
+    "sha256": "2bcfbe7ad904ce191a0eb40dcb7e49ceaaa4baf2f70e85daed2c857a6009a48b"
+  },
+  "assets/regions/erma/surfaces/district-timber-n.jpg": {
+    "bytes": 261360,
+    "sha256": "4bc71e4b2b0c14adfacd09765e0909e8fd3e1256d5870b0f87cdd18ab1898038"
+  },
+  "assets/regions/erma/surfaces/district-timber.jpg": {
+    "bytes": 85188,
+    "sha256": "9d7a016bd3e26a5975a021c1bcc608822d43661c38683578bf4a0b9cb8e88fe6"
+  },
+  "assets/regions/erma/surfaces/district-weathered-render-n.jpg": {
+    "bytes": 349880,
+    "sha256": "5396e072a4eb95f3880f5a99357b6de3898c364b2b25051e2f72d78dfb7c8402"
+  },
+  "assets/regions/erma/surfaces/district-weathered-render.jpg": {
+    "bytes": 84419,
+    "sha256": "2f84ab8548b1685511e2258679834274fa3b3648ee3c53e660c7af70845848a2"
+  },
+  "assets/regions/erma/surfaces/district-wood-paint-n.jpg": {
+    "bytes": 412494,
+    "sha256": "bb6d342afc11f93af0c4184bc6db941962056a91821e0f31a82f73d9af7edd63"
+  },
+  "assets/regions/erma/surfaces/district-wood-paint.jpg": {
+    "bytes": 20167,
+    "sha256": "283c4dec253f958705572e441f04a74f86862d78379eb9d61e90f707ac6733ec"
+  },
+  "assets/regions/erma/surfaces/junction-noodle-front.jpg": {
+    "bytes": 33625,
+    "sha256": "a17f368489ce118935993130882592790f995a64348235fe8073906aaa8f0b15"
+  },
+  "assets/regions/erma/surfaces/junction-salon-board.jpg": {
+    "bytes": 3707,
+    "sha256": "3769760fee5567e69a634678bb6dde95330fcbd0d42209fedd66d6978dd96522"
+  },
+  "assets/regions/erma/surfaces/junction-salon-upper.jpg": {
+    "bytes": 14031,
+    "sha256": "820b333364d1425d8cdb88844c4f510d9f104b4d88975331a1b202bcc768aa88"
+  },
+  "assets/regions/erma/surfaces/junction-setts-normal.jpg": {
+    "bytes": 105166,
+    "sha256": "6ddf0b40c343d684049245b261b7f8f784c7a2b03f73cc28984a5fcc1ecd08b0"
+  },
+  "assets/regions/erma/surfaces/junction-setts.jpg": {
+    "bytes": 85896,
+    "sha256": "93c7d36e04676854e2fc50313139be92855f8c50c0d3c1d7733c0d5a2879004b"
+  },
+  "assets/regions/erma/surfaces/letter-wall-diffuse-n.jpg": {
+    "bytes": 1288900,
+    "sha256": "9494829566866a16db4b67060c35fe5ca974aa03c7544168e0faebbc33dbbba9"
+  },
+  "assets/regions/erma/surfaces/letter-wall-diffuse.jpg": {
+    "bytes": 522893,
+    "sha256": "09a272df275a60aeb839feed8642d1581198615da3e74b8853a200fb7df46686"
+  },
+  "assets/regions/erma/surfaces/manyi-apron-granite-normal.jpg": {
+    "bytes": 76213,
+    "sha256": "f076a1f54be9fa3f63eddc27c39a079aaf94839c8459fe073e345840d3f53823"
+  },
+  "assets/regions/erma/surfaces/manyi-apron-granite.jpg": {
+    "bytes": 59568,
+    "sha256": "41f164af9c5e128d588b988a3777ff518626613d9cc62fc49b96dad6a669e09b"
+  },
+  "assets/regions/erma/surfaces/manyi-balcony-soffit.jpg": {
+    "bytes": 2968,
+    "sha256": "ebed90486216354b117f83d896fb46e22a9e2792316dd8207cea2960a4568cf8"
+  },
+  "assets/regions/erma/surfaces/manyi-cornice-opening.jpg": {
+    "bytes": 7919,
+    "sha256": "5c74dd89431e7b726052486351ca9b224aed2dcc1819e28dad4cb9b87521a4a5"
+  },
+  "assets/regions/erma/surfaces/manyi-entry-glass.jpg": {
+    "bytes": 3600,
+    "sha256": "98dbda1f66c400a1edc2e8bd0158ab7e10fef6fbed65076f7fb6f97bbffd023c"
+  },
+  "assets/regions/erma/surfaces/manyi-flower-heads.jpg": {
+    "bytes": 12120,
+    "sha256": "03823bc234b5f3a10db26400bd91e127c0c7302392d99322f4604096e7b8e342"
+  },
+  "assets/regions/erma/surfaces/manyi-glass-ground.jpg": {
+    "bytes": 146130,
+    "sha256": "77d156dc05837a9ca3da70322117fb6275a608b353fc760305eb2f82c44150dd"
+  },
+  "assets/regions/erma/surfaces/manyi-inspection-cover-normal.jpg": {
+    "bytes": 36455,
+    "sha256": "dda5c1c7f84b6ecd8741b3774e40acea363c986f9a984c9eb16a6a34f549ee18"
+  },
+  "assets/regions/erma/surfaces/manyi-inspection-cover.jpg": {
+    "bytes": 31173,
+    "sha256": "dac4ef2688d4e0e3e365f73949e8e42bfe6e39702d088179479b3158d7734288"
+  },
+  "assets/regions/erma/surfaces/manyi-loggia-opening.jpg": {
+    "bytes": 21122,
+    "sha256": "f69d74001479faa0a445075e091559f7d2cfe05b459c2dfb13f63c4e71a6dc74"
+  },
+  "assets/regions/erma/surfaces/manyi-opening-apron.jpg": {
+    "bytes": 19042,
+    "sha256": "0b3db5fa546d291e7096ad6608574f1fc34aba044a4cf0c3d07cae0bf6df979d"
+  },
+  "assets/regions/erma/surfaces/manyi-opening-canvas.jpg": {
+    "bytes": 4205,
+    "sha256": "7cf85b894404a2b25461face65be1d8a78028b5b3dd08400a48e1c191c73126a"
+  },
+  "assets/regions/erma/surfaces/noodle-gallery-screen.jpg": {
+    "bytes": 9253,
+    "sha256": "7403052a86f8dce35e273f013932e04c3917507b0273168f50563ee74a8d037e"
+  },
+  "assets/regions/erma/surfaces/noodle-ochre-plaster.jpg": {
+    "bytes": 11108,
+    "sha256": "207caf250df5842c03ae2245e236994dc73846cc5f983ead18264246a9ecdd86"
+  },
+  "assets/regions/erma/surfaces/noodle-roller.jpg": {
+    "bytes": 19809,
+    "sha256": "a47be4b6a562b8ca18a8ffce147f7b4700777cc7bc0b055bc79de4b63cae4401"
+  },
+  "assets/regions/erma/surfaces/noodle-serving-window-notice.jpg": {
+    "bytes": 7144,
+    "sha256": "fd9a65cf67f35186b2fa2446fe0363cfb4551fa40f26d4faad34b528602db8ff"
+  },
+  "assets/regions/erma/surfaces/noodle-side-shutter.jpg": {
+    "bytes": 1179,
+    "sha256": "9881af5f2e3bf199f960b28072ecb53a63a0b67c8d7ea173bbaa1f89788d3452"
+  },
+  "assets/regions/erma/surfaces/noodle-sign-front.jpg": {
+    "bytes": 50851,
+    "sha256": "2d3c63ada8285e9e458ec6a4bf3eb6dfff609834b714894b502909ee861a594c"
+  },
+  "assets/regions/erma/surfaces/noodle-sign-return.jpg": {
+    "bytes": 27105,
+    "sha256": "ee991146d6e09790e58958172b5705fd647bc4d80e294c29a780ca6cb3f6c88f"
+  },
+  "assets/regions/erma/surfaces/plaza-setts-color-n.jpg": {
+    "bytes": 1620663,
+    "sha256": "dce8171cd01997f81bef82adb45e49532fffbbe9472a2988d3f2c2b1bd03dfd4"
+  },
+  "assets/regions/erma/surfaces/plaza-setts-color.jpg": {
+    "bytes": 1095775,
+    "sha256": "296158d8682121168d0ef79d5b6bf386db2235da8014e7e9875d7c437cf597d2"
+  },
+  "assets/regions/erma/surfaces/redstar-landing-joints.jpg": {
+    "bytes": 25697,
+    "sha256": "953a5c63e1aee4cab57b154f1cfcf060fd18fd83aa783b780322bc27a68fbbbe"
+  },
+  "assets/regions/erma/surfaces/redstar-landing-stone.jpg": {
+    "bytes": 23885,
+    "sha256": "98719c3eb7f79c18d836c5ba50d4a539feaebec2e5f7c6061a8f589e5fd05847"
+  },
+  "assets/regions/erma/surfaces/river-brick-grain-normal.jpg": {
+    "bytes": 7996,
+    "sha256": "ce7d4cf0e0e53918c00f5d905162f1c4753cd8f91c2b8b30315ab30f32f25014"
+  },
+  "assets/regions/erma/surfaces/river-brick-grain.jpg": {
+    "bytes": 3538,
+    "sha256": "347f15fd64d8d94306f7aba1a1d02af4d260d54e9c424d13e709a36da17443fc"
+  },
+  "assets/regions/erma/surfaces/salon-door-notice.jpg": {
+    "bytes": 2013,
+    "sha256": "c434b490cb0560b5efdc9e709ba0de5cada6e64e592f0f66f0059f70a5c4831a"
+  },
+  "assets/regions/erma/surfaces/salon-entrance-glass.jpg": {
+    "bytes": 4022,
+    "sha256": "79565559211656f56cee4067d94da55c8a4e99d0fe51a6b76af2782b8e96022d"
+  },
+  "assets/regions/erma/surfaces/salon-pole.jpg": {
+    "bytes": 1754,
+    "sha256": "d88b24095993c744dded072d636a94e470fda3dcab15e0cdf65021e387e0eaab"
+  },
+  "assets/regions/erma/surfaces/salon-return-lettering.jpg": {
+    "bytes": 3038,
+    "sha256": "e816acf2949d7fa6a606e8ae51fadc9a6eb45faca72e95e758ef460fdf4693b3"
+  },
+  "assets/regions/erma/surfaces/signs-1.jpg": {
+    "bytes": 628147,
+    "sha256": "d44d64d96affc4a2dc546791d01e4ffac7595868f504d0fce0690e120757d650"
+  },
+  "assets/regions/erma/surfaces/signs-2.jpg": {
+    "bytes": 908452,
+    "sha256": "71d49e449d953b6f1b8ec119bb0b6f47367d21492cbdf5c18a150e50c540f2a2"
+  },
+  "assets/regions/erma/surfaces/signs-3.jpg": {
+    "bytes": 510514,
+    "sha256": "0e7f3b0168073382cd7278e8f1c29b3823bf97e7d6bcd41fb233ae7c7c8baa12"
+  },
+  "assets/regions/erma/surfaces/stone-grain-normal.jpg": {
+    "bytes": 65140,
+    "sha256": "aa30492ab6925f4ec4886c10b5cd0874bf59fb4f1fdf8bd310aa07777b87f5ee"
+  },
+  "assets/regions/erma/surfaces/stone-grain.jpg": {
+    "bytes": 22683,
+    "sha256": "54724ddfcd7693acadccae813994f677f37764aa00f7fcfcde72920d75514a50"
+  },
+  "assets/regions/erma/surfaces/testcube-fired-brick-normal.jpg": {
+    "bytes": 44572,
+    "sha256": "1012f0b45b087cd73129cf7d346aa31703e1f35ecf66bd02789d2839310731e2"
+  },
+  "assets/regions/erma/surfaces/testcube-fired-brick.jpg": {
+    "bytes": 59025,
+    "sha256": "fb4d572c152288442aeb8018d56c389fe17610c9d46342a55355da2c3be80ba3"
+  },
+  "assets/regions/erma/surfaces/testcube-passage-beam.jpg": {
+    "bytes": 824,
+    "sha256": "ee8887d97ba4fe64e63e3ad46deaa16d219e8898a4029068845038a2b7ebbcb2"
+  },
+  "assets/regions/erma/surfaces/testcube-passage-return.jpg": {
+    "bytes": 3121,
+    "sha256": "df1a1678c0475ddb58d1fc53146ea7ff904d69e6ddd507ad9cc20d687d711b2c"
+  },
+  "assets/regions/erma/surfaces/testcube-planter-menu.png": {
+    "bytes": 1463,
+    "sha256": "f40333a2e7920abb8d682ad2113278f53b4edcc461eba8a906a625098a784632"
+  },
+  "assets/regions/erma/surfaces/testcube-window-evidence.png": {
+    "bytes": 263651,
+    "sha256": "2e0bb8118b89078140d6d00388f9da4b9ebf96ffd8ad24fd975685c335a1c741"
+  },
+  "assets/regions/erma/surfaces/warehouse-stucco-grain-normal.jpg": {
+    "bytes": 8431,
+    "sha256": "a1a11e9239bab7b5af2c7709408ccfd7bd417bd8a1b087b589cc05978d57a6e9"
+  },
+  "assets/regions/erma/surfaces/warehouse-stucco-grain.jpg": {
+    "bytes": 3177,
+    "sha256": "9b96ca38e8ddbf62358c287b3fe11d33aa2955def5a2504f63f606244253fc89"
+  },
+  "assets/regions/erma/surfaces/washed-stone-grain-normal.jpg": {
+    "bytes": 67949,
+    "sha256": "0a56cbd35301b5fd16397c822e28a9b6ec7b9600bb9007a25b7951f3f70f4b57"
+  },
+  "assets/regions/erma/surfaces/washed-stone-grain.jpg": {
+    "bytes": 23371,
+    "sha256": "c0d0342ab11af6d337b8852160f30b0bb06688e1eb0eacf8c6f5e5f1ebcaeecb"
+  },
+  "assets/regions/erma/surfaces/zili-brown-court.jpg": {
+    "bytes": 30562,
+    "sha256": "64caebfa37ada5ba32de768ec6106724bb8dcabc7be9d3ba33dbcc6229310cfd"
+  },
+  "assets/regions/erma/surfaces/zili-brown-street.jpg": {
+    "bytes": 23007,
+    "sha256": "9bd3ccafe55a8c863abcdc4960abb3d20c4f7678b2520b03eb4b81f95518707d"
+  },
+  "assets/regions/erma/surfaces/zili-corner-windows.jpg": {
+    "bytes": 35582,
+    "sha256": "8e732a95d8aa756ab1e6633bc1f982551b439db4aec19e65c3f68c36cc0ba3b7"
+  },
+  "assets/regions/erma/surfaces/zili-court-paving.jpg": {
+    "bytes": 267,
+    "sha256": "0f9ee09e37bfc01da628b77d3059389318f3918bda6c0e21c19bd8a439654332"
+  },
+  "assets/regions/erma/surfaces/zili-east-railing.jpg": {
+    "bytes": 6682,
+    "sha256": "5b002344c13d3c74ea2ad8755c6a05d7d0db99c8137e40c55c6d97211eae23ec"
+  },
+  "assets/regions/erma/surfaces/zili-east-window.jpg": {
+    "bytes": 4482,
+    "sha256": "36487390d6efdcd9a9d8d62096b99ffcf1706e9c71e6b3893a0e03e6b8bc0a25"
+  },
+  "assets/regions/erma/surfaces/zili-middle-railing.jpg": {
+    "bytes": 7247,
+    "sha256": "18d8e8dc1188b4c3161e2c34379953a171e96148aca32b2bb95298dc776a78fe"
+  },
+  "assets/regions/erma/surfaces/zili-middle-window.jpg": {
+    "bytes": 4566,
+    "sha256": "9ad8397f75c49ba12d5e11095b6c786a2940c6c09ec8daec7fd7f1ddf44bb687"
+  },
+  "assets/regions/erma/surfaces/zili-sandstone.jpg": {
+    "bytes": 1167,
+    "sha256": "171e7b41193b160ab89c483335ea7008e2dcbb19c3f00d3dac6e48c496a2c17b"
+  },
+  "assets/regions/erma/surfaces/zili-west-railing.jpg": {
+    "bytes": 6049,
+    "sha256": "8ab7978a84948bd6a112e15fedf7c9a4d69e0f43d325ee579fbfc5433d246fd1"
+  },
+  "assets/regions/erma/surfaces/zili-west-window.jpg": {
+    "bytes": 4990,
+    "sha256": "99b07ecfe73f7464a681e86299f4b688447b0030bc5873554964fdda9cfa162b"
+  },
+  "assets/regions/river/city-worker.js": {
+    "bytes": 2209237,
+    "sha256": "f7792dfcae914dbce17b815fed6888926a3a90fdcc782b64d94ac65bb0465ffe"
+  },
+  "assets/regions/river/materials/asphalt-c.jpg": {
+    "bytes": 46768,
+    "sha256": "e1b76436027180b01f930287deab6b90f39a1b4d1b81b5d333a12bcf5819b9e3"
+  },
+  "assets/regions/river/materials/asphalt-n.jpg": {
+    "bytes": 140001,
+    "sha256": "cca3be696354e7f394f7ac9049fec30ad1e3117c36bb7228b0f6c301f80acbc3"
+  },
+  "assets/regions/river/materials/asphalt-r.jpg": {
+    "bytes": 54256,
+    "sha256": "4bced390e5388c697c5353f072c33701d94ea6c6d701df7d475c4b30c19b0a1d"
+  },
+  "assets/regions/river/materials/avenue-cover.png": {
+    "bytes": 97032,
+    "sha256": "ea211d5a9e29b7ac499b0e6311001a5bb68352aa1236dd3b525549629db53ea8"
+  },
+  "assets/regions/river/materials/college-river-reflection.webp": {
+    "bytes": 27814,
+    "sha256": "5b31f9fcea746daedb81fc73e6f842bb4317a1417877e6fc8f780808e78ee56f"
+  },
+  "assets/regions/river/materials/concrete-c.jpg": {
+    "bytes": 15557,
+    "sha256": "8555315b600cc35f25783e6354cfcff4ebf605a3c98f977b85fffa8f2d105894"
+  },
+  "assets/regions/river/materials/concrete-n.jpg": {
+    "bytes": 48701,
+    "sha256": "5087cd513f55c572949520a404ae462fdb58b0c8ceaf0a72b9683232326d75a3"
+  },
+  "assets/regions/river/materials/concrete-r.jpg": {
+    "bytes": 12871,
+    "sha256": "1ce0303430110e58567804ff2076181b1f58173b7763a5d8af27dfcac7bd9bc0"
+  },
+  "assets/regions/river/materials/cut-stone-c.jpg": {
+    "bytes": 44122,
+    "sha256": "5e2234be1dbc1eb1aab19e3e24346554cd3978c88d9268348f745e841b99521f"
+  },
+  "assets/regions/river/materials/cut-stone-n.jpg": {
+    "bytes": 182759,
+    "sha256": "f448806a0bc28ed4c0ad0ce565c067742f33983e4285069d32bb16dfae1a6980"
+  },
+  "assets/regions/river/materials/facade.webp": {
+    "bytes": 422298,
+    "sha256": "81659b60d1cc2ff32d3885b6ae5f9829210c35a3004c6a0eac3dd45b4a7794bc"
+  },
+  "assets/regions/river/materials/grass-c.jpg": {
+    "bytes": 44216,
+    "sha256": "bfb81daf1e5fcd479c2f0521fd9f47719d3ccb18e29db04a4f2108b0524a956b"
+  },
+  "assets/regions/river/materials/grass-n.jpg": {
+    "bytes": 250764,
+    "sha256": "b5a46e235f8d09927c344a094a90f1ae1941f0bcd3e346c94737d1d5a44a79c7"
+  },
+  "assets/regions/river/materials/memorial-carving.webp": {
+    "bytes": 63480,
+    "sha256": "91ea084acb902ac7f6932db306957b356d7794cbd46ee6c3e18b9eca39de3f1c"
+  },
+  "assets/regions/river/materials/pavers-c.jpg": {
+    "bytes": 118196,
+    "sha256": "dc412e409779ae07338887fbb03a268e102436f00c37383cb3c4b54ad2767824"
+  },
+  "assets/regions/river/materials/pavers-n.jpg": {
+    "bytes": 307998,
+    "sha256": "9217b7d49362924bd16b5355843a2d35dbd10cabffb39d52a4a78bee1e26211f"
+  },
+  "assets/regions/river/materials/pavers-r.jpg": {
+    "bytes": 45220,
+    "sha256": "510efd37e210f8dca71bac065a43a4ef9a36fc118257f2eae912e293e53b2ab1"
+  },
+  "assets/regions/river/materials/revetment-c.webp": {
+    "bytes": 233664,
+    "sha256": "05c42b5f6328477db775b202f2efdd2502f645a1b5e31d9d80852a2534724092"
+  },
+  "assets/regions/river/materials/revetment-n.webp": {
+    "bytes": 260412,
+    "sha256": "4dd3bd8088b80b5efc36bb3644b2d42473c959c763d7cb4a2242c3423e87a78e"
+  },
+  "assets/regions/river/materials/revetment-r.webp": {
+    "bytes": 60136,
+    "sha256": "e216da56b3295af8aa99198de6e7c5bac41af340eb4e44ad27aa52d71bd1e572"
+  },
+  "assets/regions/river/materials/sky.hdr": {
+    "bytes": 1158432,
+    "sha256": "ce8235e4b1b10b620120ceeb32eb3e80af15ea29b09a8625a4bdae647dff328d"
+  },
+  "assets/regions/river/materials/sprig-c.png": {
+    "bytes": 258911,
+    "sha256": "cbf8a6f15bc57ba48db9d382e1f4459b5c2a26eb95089c0af47b8afcda00432e"
+  },
+  "assets/regions/river/materials/tianran-brick-preview.webp": {
+    "bytes": 846,
+    "sha256": "71dfb6aaf23dbe84be943e9dc9e080672eca57cdd7ab196cc1583b06a52141c7"
+  },
+  "assets/regions/river/materials/tianran-portal-preview.webp": {
+    "bytes": 682,
+    "sha256": "d7afa2a7fc218817795dc80a5af0706c8b3e87327e9d68a4ecf4e3e133b1417d"
+  },
+  "assets/regions/river/materials/tile-c.jpg": {
+    "bytes": 85721,
+    "sha256": "f7ae22b357909d57c1805f7f107e493deb5e3bb9d16c169a1c8afd304f7bdcce"
+  },
+  "assets/regions/river/materials/tile-n.jpg": {
+    "bytes": 239000,
+    "sha256": "e4dd9001de912ae076610f47d555779cd61e1d7b45126b915bc0cec0f0599c35"
+  },
+  "assets/regions/river/materials/tile-r.jpg": {
+    "bytes": 132696,
+    "sha256": "c0d8891ba5d41eb139dffb8ecf1c35a2d268d75b250e5cbce3d7bf887f3c1ea8"
+  },
+  "assets/regions/river/materials/twin-terrace-stone.webp": {
+    "bytes": 20596,
+    "sha256": "0ed0c755bd7c420e97c352fb28ed58b0bc7d8cea6621ab831a6f60b9ab43711d"
+  },
+  "assets/regions/river/materials/wanda-port-reflections.webp": {
+    "bytes": 94872,
+    "sha256": "4a02ca2937fa5cbbb2ead9c23335086b9cabcef1393098fe5cbc1604a1dea21b"
+  },
+  "assets/regions/river/materials/window-interiors.png": {
+    "bytes": 36495,
+    "sha256": "4549b86131b79c9b951168eec9165160266350fb231b755de95c675e8d87f8ed"
+  },
+  "assets/regions/river/materials/windows.webp": {
+    "bytes": 42172,
+    "sha256": "a41fa08dcea29bbe0c9e4901013a7c23434ec87f8a2d5aa911846ba4ad9e5e0d"
+  },
+  "assets/regions/river/materials/wood-c.jpg": {
+    "bytes": 70684,
+    "sha256": "ba401967413c388ce26a46d8cf3d9858e0196d96cd9dd12047f74f0e434c7673"
+  },
+  "assets/regions/river/materials/wood-n.jpg": {
+    "bytes": 282955,
+    "sha256": "20b3e77a231e70fe25dda347122725f52cc33a1556691424d506749728c54128"
+  },
+  "assets/regions/river/materials/wood-r.jpg": {
+    "bytes": 116712,
+    "sha256": "099cc8a9408c9455d0783fed35ce1fe797c324f0b7caaa03fea906005e333f2d"
+  },
+  "assets/regions/river/materials/yunji-inscription.webp": {
+    "bytes": 27142,
+    "sha256": "6be068ba77f7c50d554c359e7ba7b07c0944e0e62970f24066d480aa76199491"
+  },
+  "assets/regions/river/materials/yunji-relief.webp": {
+    "bytes": 62314,
+    "sha256": "b174f4a28eed0e7877f37ee30d617801eb3f2905897e6009ed8266fe8e606d49"
+  },
+  "assets/regions/river/materials/zhenjiang-stair-relief.webp": {
+    "bytes": 41238,
+    "sha256": "bbe43fcad7a8563968a387885dce6e78859ec4d08353df4459f8e3768fcb1481"
+  },
+  "assets/regions/river/original.js": {
+    "bytes": 1677923,
+    "sha256": "264bddcc324be64d776ec5c99850b75326c1bea2c3d5343fa102e3be9418fff4"
+  },
+  "assets/regions/river/shore.json": {
+    "bytes": 177537,
+    "sha256": "48578937d0c009f550537f7973262f5eab921fb9b507e1d48531ed72136a577c"
+  },
+  "assets/regions/river/terrain.json": {
+    "bytes": 213867,
+    "sha256": "4c3f6cf1de009a8498bead1008d8c2bfb65656c95dcd12de09002060e6daf7ee"
+  },
+  "assets/THREE-LICENSE.txt": {
+    "bytes": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  "assets/three.module.min.js": {
+    "bytes": 688495,
+    "sha256": "6760991ebe40eabd697e38f9b38a76afe2b6323b7a4b80fef9d5fc5d119bbb45"
+  },
+  "assets/vehicles/city-bike.glb": {
+    "bytes": 1605836,
+    "sha256": "03d9d17cbaf418255801618385ae28c617e368d7b3786f3ff632350b044a68c7"
+  },
+  "assets/vehicles/electric-bike.glb": {
+    "bytes": 1624800,
+    "sha256": "d9b7815ee259420094f96db5fa79482b5dd3f27d225757ced9d46fa980870ac6"
+  },
+  "assets/vehicles/sport-sedan.glb": {
+    "bytes": 4066064,
+    "sha256": "48b5c9225a36cbd10dc90081f6a6dac5a44b5cfe8a336ac2b89f28486664c4ea"
+  }
+}
