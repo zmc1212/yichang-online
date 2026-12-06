@@ -12,12 +12,15 @@ def check(url, region, touch):
     river = region == "riverfront"
     name = "river" if river else "erma"
     area = "river" if river else "street"
+    cloud = os.environ.get("GITHUB_ACTIONS") == "true"
+    # Software rendering can stretch the frame-budgeted street asset uploads.
+    near_timeout = 480000 if cloud and not river else 240000
     with sync_playwright() as playwright:
         browser = launch_chrome(playwright)
         page = browser.new_page(
             viewport={"width": 844, "height": 390} if touch else {"width": 1024, "height": 576},
             has_touch=touch, is_mobile=touch,
-            device_scale_factor=0.4 if os.environ.get("GITHUB_ACTIONS") == "true" else 1,
+            device_scale_factor=0.4 if cloud else 1,
         )
         page.set_default_timeout(120000)
         errors = []
@@ -35,7 +38,10 @@ def check(url, region, touch):
         page.goto(urljoin(url, "?view=river") if river else url, wait_until="domcontentloaded")
         try:
             page.locator("#loading").wait_for(state="hidden")
-            page.locator(f'#scene[data-area="{area}"][data-near="true"]').wait_for(timeout=240000)
+            page.wait_for_function(
+                "area => !!document.querySelector(`#scene[data-area='${area}'][data-near='true']`)",
+                arg=area, polling=300, timeout=near_timeout,
+            )
         except Exception:
             print("Map readiness:", page.locator("#scene").evaluate("canvas => ({...canvas.dataset})"),
                   "errors:", errors[-10:], "warnings:", warnings[-10:], flush=True)
