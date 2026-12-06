@@ -176,12 +176,13 @@ jobs:
         with:
           path: site
       - if: steps.source.outputs.deploy == 'true'
-        name: Deploy and verify the public version
+        uses: actions/deploy-pages@v4
         id: pages
+      - if: steps.pages.outcome == 'success'
+        name: Confirm the public version
         env:
-          GH_TOKEN: ${{ github.token }}
-          PAGES_ARTIFACT: ${{ steps.artifact.outputs.artifact_id }}
-        run: python -B -u publisher/tools/deploy-pages.py site/current.json $env:PAGES_ARTIFACT
+          PAGE_URL: ${{ steps.pages.outputs.page_url }}
+        run: python -B -u publisher/tools/verify-public-pages.py site/current.json
       - if: steps.pages.outcome == 'success' && steps.source.outputs.deploy == 'true' && steps.source.outputs.region != 'republish'
         name: Record the deployed snapshot
         run: |
