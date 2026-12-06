@@ -22,15 +22,24 @@ def check(url, region, touch):
         page.set_default_timeout(120000)
         errors = []
         loaded = []
+        warnings = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
+        page.on("console", lambda message: (
+            errors.append(message.text) if message.type == "error" else
+            warnings.append(message.text) if message.type == "warning" else None
+        ))
         page.on("response", lambda response: (
             errors.append(f"{response.status} {response.url}") if response.status >= 400 else
             loaded.append(response.url) if f"/assets/regions/{name}/" in response.url else None
         ))
         page.goto(urljoin(url, "?view=river") if river else url, wait_until="domcontentloaded")
-        page.locator("#loading").wait_for(state="hidden")
-        page.locator(f'#scene[data-area="{area}"][data-near="true"]').wait_for(timeout=240000)
+        try:
+            page.locator("#loading").wait_for(state="hidden")
+            page.locator(f'#scene[data-area="{area}"][data-near="true"]').wait_for(timeout=240000)
+        except Exception:
+            print("Map readiness:", page.locator("#scene").evaluate("canvas => ({...canvas.dataset})"),
+                  "errors:", errors[-10:], "warnings:", warnings[-10:], flush=True)
+            raise
         if river:
             page.locator('#scene[data-riverfront="original"][data-night="1.000"]').wait_for(timeout=240000)
             assert any(url.endswith("/original.js") for url in loaded), loaded

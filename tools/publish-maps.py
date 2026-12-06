@@ -50,6 +50,8 @@ def prepare(state, region, workspace, commit, output, verify_current):
         )
         checks = release.inventory(stage, SITE_FILES)
         map_files = release.inventory(stage, (entry,))
+        map_digest = sha256(json.dumps(map_files, sort_keys=True).encode()).hexdigest()
+        print(f"{region} · {len(map_files)} files · {map_digest}", flush=True)
         if {file: row for file, row in checks.items() if not file.startswith(entry + "/")} != {
             file: row for file, row in expected.items() if not file.startswith(entry + "/")
         }:
@@ -78,7 +80,7 @@ def prepare(state, region, workspace, commit, output, verify_current):
             "sourceCommits": {**source_commits, region: commit},
             "maps": {
                 **previous["maps"],
-                region: sha256(json.dumps(map_files, sort_keys=True).encode()).hexdigest(),
+                region: map_digest,
             },
         })
         print(f"{region} 提交 {commit} 通过验收 · {version}", flush=True)
