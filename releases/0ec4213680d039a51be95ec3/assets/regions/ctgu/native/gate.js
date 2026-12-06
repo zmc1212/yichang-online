@@ -211,15 +211,18 @@ float gatePavingJoint=`+D.pavingJoint+";":"")),D.ambient&&(K.fragmentShader=K.fr
       float bayWidth=mix(.43,.42,upper),course=mix(.282,.242,upper);
       float bay=p.x/bayWidth,offset=(fract(bay+.5)-.5)*bayWidth;
       float halfInset=mix(.047,.065,upper);
-      float xFoot=max(.001,fwidth(p.x)),zFoot=max(.001,fwidth(p.y));
+      // Filter grout and inset edges over their projected screen footprint.
+      float xFoot=max(.001,1.7*fwidth(p.x)),zFoot=max(.001,1.7*fwidth(p.y));
+      float texel=max(xFoot,zFoot);
+      float cellDetail=1.-smoothstep(.12,.55,max(xFoot/bayWidth,zFoot/course));
       float edge=abs(offset)-halfInset;
       float band=clamp(.5-edge/xFoot,0.,1.);
       band=mix(band,2.*halfInset/bayWidth,smoothstep(.48,.92,xFoot/bayWidth));
       float slabRow=(p.y-mix(4.18,1.67,upper))/course;
       float settRow=slabRow*.5+.5*mod(floor(bay+.5),2.);
       vec2 row=vec2(slabRow,settRow),pitch=vec2(course,2.*course);
-      vec2 seamGrain=vec2(grainField(vec2(p.x*16.,floor(slabRow+.5))),
-                          grainField(vec2(p.x*22.,floor(settRow+.5)+17.)))-.5;
+      vec2 seamGrain=(vec2(grainField(vec2(p.x*16.,floor(slabRow+.5))),
+                           grainField(vec2(p.x*22.,floor(settRow+.5)+17.)))-.5)*cellDetail;
       vec2 dist=abs((fract(row+.5)-.5)*pitch+.004*seamGrain);
       vec2 halfGap=vec2(.0107,.0070)+.003*seamGrain;
       vec2 shoulder=halfGap+vec2(.0075,.0045);
@@ -239,7 +242,8 @@ float gatePavingJoint=`+D.pavingJoint+";":"")),D.ambient&&(K.fragmentShader=K.fr
       float slab=gritHash(vec2(floor(bay),floor(slabRow)));
       float sett=gritHash(vec2(floor(bay+.5),floor(settRow)+71.));
       float crystal=(grainField(p*153.)-.5)*exp(-78.*max(xFoot,zFoot));
-      float mineral=.50*(grainField(p*8.)-.5)+.50*(grainField(p*27.)-.5);
+      float mineral=.50*(grainField(p*8.)-.5)*exp(-8.*texel)
+                   +.50*(grainField(p*27.)-.5)*exp(-27.*texel);
       float scan=clamp(dot(diffuseColor.rgb,vec3(.26,.60,.14))-.40,-.23,.30);
       vec2 paleCell=vec2(floor(bay),floor(slabRow)),greyCell=vec2(floor(bay+.5),floor(settRow));
       float inset=halfInset/bayWidth;
@@ -247,9 +251,10 @@ float gatePavingJoint=`+D.pavingJoint+";":"")),D.ambient&&(K.fragmentShader=K.fr
       vec2 greyUV=vec2(clamp(offset/(2.*halfInset)+.5,0.,1.),fract(settRow));
       float paleFace=texture2D(pavingDetail,(mod(paleCell,4.)+.013+.974*paleUV)*.25).r-.5;
       float greyFace=texture2D(pavingDetail,(mod(greyCell,4.)+.013+.974*greyUV)*.25).g-.5;
-      vec3 pale=vec3(.274,.332,.449)*(1.+.13*(slab-.5)+.22*mineral+.14*scan+2.24*paleFace);
-      vec3 grey=vec3(.119,.144,.195)*(1.+.29*(sett-.5)+.33*mineral+.21*scan+2.12*greyFace);
-      float edgeWear=(1.-smoothstep(.002,.020,min(abs(edge),crossDist)))*(.32+.68*grainField(p*23.));
+      float faceDetail=1.-smoothstep(.014,.085,texel);
+      vec3 pale=vec3(.274,.332,.449)*(1.+cellDetail*.13*(slab-.5)+.22*mineral+.14*scan+faceDetail*2.24*paleFace);
+      vec3 grey=vec3(.119,.144,.195)*(1.+cellDetail*.29*(sett-.5)+.33*mineral+.21*scan+faceDetail*2.12*greyFace);
+      float edgeWear=cellDetail*(1.-smoothstep(.002,.020,min(abs(edge),crossDist)))*(.32+.68*grainField(p*23.));
       vec3 stoneColor=mix(mix(pale,grey,band),vec3(.197,.217,.247)*(1.+.32*mineral+.80*greyFace),edging);
       float lipBand=upper*(1.-smoothstep(.011,.035,abs(lip-p.y)));
       float cutFace=texture2D(stepProfiles,vec2(.40+p.x/4.55,.875)).r-.502;
