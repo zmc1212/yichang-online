@@ -5,7 +5,7 @@ on:
     inputs:
       region:
         type: choice
-        options: [ctgu, erma, riverfront]
+        options: [ctgu, erma, riverfront, runtime]
         default: ctgu
       verify_current:
         description: Check the current public map without deploying
@@ -26,7 +26,7 @@ jobs:
   publish:
     runs-on: >-
       ${{ (startsWith(github.ref_name, 'erma-') ||
-          (github.event_name == 'workflow_dispatch' && inputs.region == 'erma') ||
+          (github.event_name == 'workflow_dispatch' && (inputs.region == 'erma' || inputs.region == 'runtime')) ||
           (github.event_name == 'schedule' && github.event.schedule == '23,53 * * * *'))
           && 'ubuntu-24.04' || 'windows-latest' }}
     timeout-minutes: 25
@@ -67,6 +67,17 @@ jobs:
             'workflow_dispatch' { $env:REGION_INPUT }
             'schedule' { $maps.Keys | Where-Object { $maps[$_].schedule -eq $env:EVENT_SCHEDULE } }
             'push' { $maps.Keys | Where-Object { $env:EVENT_TAG.StartsWith($maps[$_].tagPrefix) } }
+          }
+          if ($region -eq 'runtime' -and $env:EVENT_NAME -eq 'workflow_dispatch') {
+            $revision = (git -C publisher rev-parse HEAD).Trim()
+            if ($LASTEXITCODE -ne 0 -or $revision -notmatch '^[0-9a-f]{40}$') {
+              throw 'Cannot verify the runtime source revision'
+            }
+            'region=runtime' >> $env:GITHUB_OUTPUT
+            "sha=$revision" >> $env:GITHUB_OUTPUT
+            'check=true' >> $env:GITHUB_OUTPUT
+            "deploy=$(($env:VERIFY_CURRENT -ne 'true').ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+            exit 0
           }
           if (-not $region -or -not $maps.Contains($region)) { throw 'Unknown map region' }
           "region=$region" >> $env:GITHUB_OUTPUT
