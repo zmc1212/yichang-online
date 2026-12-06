@@ -1,7 +1,7 @@
 {
   "index.html": {
-    "bytes": 10950,
-    "sha256": "5e8b09dff283884d6602dab51495efa744c600cb266ba9afc46b321e8a735401"
+    "bytes": 10949,
+    "sha256": "d4bf831d2dd068f2adb7de91f4fecdb7372434831228e992fdf70695d92c1c3a"
   },
   "style.css": {
     "bytes": 19303,
@@ -24,8 +24,8 @@
     "sha256": "52eb8c6dd2a606cdff0a7ce2e8a71d71832bf5c4619999aa7f7d2fce36fd0deb"
   },
   "assets/regions/ctgu/native/approach.js": {
-    "bytes": 2370178,
-    "sha256": "863b525fa90030675ced078bc708da47a41b3b7497811e1a0abf661b1954aa7c"
+    "bytes": 2370457,
+    "sha256": "8f7824ec99959798a5da5223ec9c00b41225a541af1db4bff6d4a6b5edd073cb"
   },
   "assets/regions/ctgu/native/bio-history-photos.js": {
     "bytes": 455016,
@@ -890,5 +890,9 @@
   "assets/vehicles/sport-sedan.glb": {
     "bytes": 4066064,
     "sha256": "48b5c9225a36cbd10dc90081f6a6dac5a44b5cfe8a336ac2b89f28486664c4ea"
+  },
+  "assets/visual-renderer.js": {
+    "bytes": 1480,
+    "sha256": "11acb0015bd0052918c7927b3f07eb950cdd036cac1d84e712f6d912b9cbaa6a"
   }
 }

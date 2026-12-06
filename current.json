@@ -1,5 +1,5 @@
 {
-  "release": "339ae8f24d42f39885c47b47",
+  "release": "17c5da775e8b28ea341309b6",
   "sources": {
     "game": "f4c8e8752e575c5729c29e0113bcc3b62322e24967f878ae983b76eedac9462f",
     "ctgu": "48f56fa65012c514465cdc4865ab99b74541ef53b19d8f680204e19de6a97d11",
@@ -16,5 +16,7 @@
     "ctgu": "472ff3ab83da519d0077159c61bf0a2ea9fed8b6",
     "riverfront": "9833eb07ff613e1b890a511f5ee276bad43e73ac",
     "erma": "267f3b4873259b02a8366bfd11c7ccaee2b29fcb"
-  }
+  },
+  "runtimeCommit": "9ebedc497d0088b70e3a952547e3ae5558792ae2",
+  "renderer": "6152740ba4f8fe0a2bbeac1ded86d0aba773364696d06f0cfaf84a99df9fdaaa"
 }
