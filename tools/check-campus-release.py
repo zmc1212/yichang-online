@@ -28,6 +28,7 @@ def check(url, touch):
             element = page.locator(selector)
             expect(element).to_be_visible(timeout=90000)
             expect(element).to_be_enabled(timeout=90000)
+            element.scroll_into_view_if_needed()
             box = element.bounding_box()
             assert box, selector
             x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
@@ -94,7 +95,8 @@ def check(url, touch):
         tap("#quests")
         expect(page.locator("#campus-landmarks button[type=submit]")).to_be_enabled(timeout=90000)
         page.locator("#campus-destination").select_option("gym-court")
-        tap("#campus-landmarks button[type=submit]")
+        submit = page.locator("#campus-landmarks button[type=submit]")
+        (submit.tap if touch else submit.click)()
         expect(page.locator("#area")).to_contain_text("大学生体育馆", timeout=180000)
         page.locator("#scene[data-near=true]").wait_for(timeout=180000)
         walk_until(
