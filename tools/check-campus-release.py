@@ -36,6 +36,25 @@ def check(url, touch):
         def ready():
             page.locator("#loading").wait_for(state="hidden", timeout=120000)
 
+        def walk_until(expression, *, arg=None, timeout=90000):
+            if touch:
+                cdp = page.context.new_cdp_session(page)
+                box = page.locator("[data-move=KeyW]").bounding_box()
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [
+                    {"x": box["x"] + box["width"] / 2, "y": box["y"] + box["height"] / 2},
+                ]})
+            else:
+                canvas.focus()
+                page.keyboard.down("KeyW")
+            try:
+                page.wait_for_function(expression, arg=arg, polling=300, timeout=timeout)
+            finally:
+                if touch:
+                    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+                    cdp.detach()
+                else:
+                    page.keyboard.up("KeyW")
+
         canvas = page.locator("#scene")
         campus_button = "[data-quest=ctgu] button"
         quest_state = "() => localStorage.getItem('yichang-online:quest:ctgu')"
@@ -63,28 +82,28 @@ def check(url, touch):
         page.wait_for_function("view => gameCanvas.dataset.view !== view", arg=initial_view, timeout=45000)
         tap("#view")
         page.wait_for_function("view => gameCanvas.dataset.view === view", arg=initial_view, timeout=45000)
-        if touch:
-            cdp = page.context.new_cdp_session(page)
-            box = page.locator("[data-move=KeyW]").bounding_box()
-            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [
-                {"x": box["x"] + box["width"] / 2, "y": box["y"] + box["height"] / 2},
-            ]})
-        else:
-            canvas.focus()
-            page.keyboard.down("KeyW")
         try:
-            page.wait_for_function(
+            walk_until(
                 "localStorage.getItem('yichang-online:quest:ctgu') === 'complete'",
-                polling=300, timeout=240000,
+                timeout=240000,
             )
         except Exception:
             print(canvas.evaluate("canvas => ({...canvas.dataset})"), flush=True)
             raise
-        finally:
-            if touch:
-                cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
-            else:
-                page.keyboard.up("KeyW")
+
+        tap("#quests")
+        expect(page.locator("#campus-landmarks button[type=submit]")).to_be_enabled(timeout=90000)
+        page.locator("#campus-destination").select_option("gym-court")
+        tap("#campus-landmarks button[type=submit]")
+        expect(page.locator("#area")).to_contain_text("大学生体育馆", timeout=180000)
+        page.locator("#scene[data-near=true]").wait_for(timeout=180000)
+        walk_until(
+            "([x,z]) => Math.hypot(gameCanvas.dataset.x-x, gameCanvas.dataset.z-z) >= .8",
+            arg=canvas.evaluate(position), timeout=35000,
+        )
+        assert not errors, errors
+        assert page.evaluate("gameCanvas === document.querySelector('#scene') && viewButton === document.querySelector('#view')")
+        print("Gym court: shared movement advanced, returning to the saved street position.", flush=True)
 
         tap("#home-guide")
         page.locator("#scene[data-area=street]").wait_for(timeout=90000)
