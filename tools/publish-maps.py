@@ -65,6 +65,13 @@ def prepare(state, region, workspace, commit, output, verify_current):
         (output / "releases").mkdir()
         if version != previous["release"]:
             release.copy_paths(state, output, ("releases/" + previous["release"],))
+        else:
+            # Recording a new source commit for the same bytes must keep the
+            # preceding release available to pages that already opened it.
+            release.copy_paths(state, output, (
+                f"releases/{directory.name}" for directory in (state / "releases").iterdir()
+                if directory.is_dir() and directory.name != version
+            ))
         candidate = output / "releases" / version
         release.copy_paths(stage, candidate, SITE_FILES)
         release.write_json(candidate / "files.json", checks)
