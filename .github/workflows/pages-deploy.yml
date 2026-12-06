@@ -12,7 +12,7 @@ on:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/pages-deploy'
+    if: startsWith(github.ref, 'refs/tags/campus-deploy-')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
