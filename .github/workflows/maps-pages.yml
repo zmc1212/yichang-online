@@ -31,12 +31,10 @@ jobs:
           && 'ubuntu-24.04' || 'windows-latest' }}
     timeout-minutes: 25
     permissions:
+      actions: write
       contents: write
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
     defaults:
       run:
         shell: pwsh
@@ -176,8 +174,11 @@ jobs:
         with:
           path: site
       - if: steps.source.outputs.deploy == 'true'
-        uses: actions/deploy-pages@v4
+        name: Deploy through a unique Pages revision
         id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./publisher/tools/request-pages-deployment.ps1
       - if: steps.pages.outcome == 'success'
         name: Confirm the public version
         env:

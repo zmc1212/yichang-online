@@ -1,0 +1,54 @@
+name: Deploy verified Pages snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        type: string
+        required: true
+      manifest_sha:
+        type: string
+        required: true
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/pages-deploy'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: publication
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
+      - name: Check the verified manifest
+        env:
+          EXPECTED_SHA: ${{ inputs.manifest_sha }}
+        run: |
+          tar -xOf publication/artifact.tar ./current.json > current.json
+          actual=$(sha256sum current.json | cut -d ' ' -f 1)
+          test "$actual" = "$EXPECTED_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: publication/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/deploy-pages@v4
+        id: pages
+      - name: Confirm the public version
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.page_url }}
+        run: python -B -u tools/verify-public-pages.py current.json
